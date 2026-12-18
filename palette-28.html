@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 цветов на фоне #DCD6D0</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #DCD6D0; color: #1D2A38; font: 15px/1.45 "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 22px 48px; }
+  header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; color: #0C3860; }
+  header p { margin: 0 0 18px; max-width: 900px; color: #354A64; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .stats li { background: rgba(255,255,255,.42); border: 1px solid rgba(29,42,56,.14); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+  .stats b { color: #0C3860; }
+  .group { margin: 0 0 30px; }
+  .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 10px; }
+  .group-head h2 { margin: 0; font-size: 19px; color: #1D2A38; }
+  .group-head h2 span { color: #6a7686; font-weight: 500; }
+  .group-head p { margin: 0; color: #4a5a6e; font-size: 13.5px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  .card { background: #fff; background: rgba(255,255,255,.5); border: 1px solid rgba(29,42,56,.12); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(29,42,56,.14); }
+  .card:focus-visible { outline: 3px solid #1E6FBA; outline-offset: 2px; }
+  .swatch { height: 96px; position: relative; display: flex; align-items: flex-start; justify-content: space-between; padding: 9px 10px; }
+  .num { font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,.86); color: #1D2A38; }
+  .badge { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(18,18,18,.78); color: #fff; order: 2; }
+  .meta { padding: 10px 12px 11px; }
+  .name { font-weight: 650; font-size: 15px; color: #1D2A38; }
+  .hex { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 3px; }
+  .hex code { font: 600 13px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #0C3860; }
+  .de { font-size: 11px; color: #5a6a7d; white-space: nowrap; }
+  .sub { font-size: 11.5px; color: #6a7686; margin-top: 2px; }
+  .test { background: rgba(255,255,255,.38); border: 1px solid rgba(29,42,56,.12); border-radius: 14px; padding: 16px; margin: 0 0 26px; }
+  .test h2 { margin: 0 0 4px; font-size: 17px; }
+  .test p { margin: 0 0 12px; color: #4a5a6e; font-size: 13.5px; }
+  .minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px 14px; }
+  .mini { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #354A64; }
+  .mini .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .mini .bar { width: 4px; height: 26px; border-radius: 2px; flex: none; }
+  .mini .sq { width: 26px; height: 26px; border-radius: 6px; flex: none; }
+  .mini code { font: 600 11px ui-monospace, Consolas, monospace; color: #354A64; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: #1D2A38; color: #fff; padding: 9px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: all .18s ease; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer { color: #5a6a7d; font-size: 12.5px; margin-top: 8px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } .swatch { height: 76px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>28 цветов на фоне #DCD6D0</h1>
+    <p>Расширенная палитра: 3 тона × 9 цветовых семей + нейтральный «Уголь». 11 цветов взяты из исходной палитры без изменений, остальные — производные в тех же тонах.</p>
+  </header>
+  <ul class="stats">
+    <li>Цветов: <b>28</b></li>
+    <li>Из исходной палитры: <b>11</b></li>
+    <li>Минимальная разница между парой: <b>ΔE₀₀ 13.4</b></li>
+    <li>Минимальная разница с фоном: <b>ΔE₀₀ 20.0</b></li>
+    <li>Контраст к фону: <b>1.10:1 – 13.00:1</b></li>
+  </ul>
+
+  <section class="test">
+    <h2>Проверка на мелких элементах</h2>
+    <p>Те же цвета на фоне #DCD6D0 в виде точки 14 px, линии 4 px и плитки 26 px — видно, какие тона лучше работают на маленьком размере.</p>
+    <div class="minis"><div class="mini" title="Бордо · #651920"><span class="dot" style="background:#651920"></span><span class="bar" style="background:#651920"></span><span class="sq" style="background:#651920"></span><code>#651920</code></div><div class="mini" title="Тёмно-терракотовый · #93340C"><span class="dot" style="background:#93340C"></span><span class="bar" style="background:#93340C"></span><span class="sq" style="background:#93340C"></span><code>#93340C</code></div><div class="mini" title="Умбра · #5D3C00"><span class="dot" style="background:#5D3C00"></span><span class="bar" style="background:#5D3C00"></span><span class="sq" style="background:#5D3C00"></span><code>#5D3C00</code></div><div class="mini" title="Тёмный оливковый · #4A5305"><span class="dot" style="background:#4A5305"></span><span class="bar" style="background:#4A5305"></span><span class="sq" style="background:#4A5305"></span><code>#4A5305</code></div><div class="mini" title="Лесной зелёный · #003E1D"><span class="dot" style="background:#003E1D"></span><span class="bar" style="background:#003E1D"></span><span class="sq" style="background:#003E1D"></span><code>#003E1D</code></div><div class="mini" title="Тёмный бирюзовый · #15605D"><span class="dot" style="background:#15605D"></span><span class="bar" style="background:#15605D"></span><span class="sq" style="background:#15605D"></span><code>#15605D</code></div><div class="mini" title="Тёмно-синий · #0C3860"><span class="dot" style="background:#0C3860"></span><span class="bar" style="background:#0C3860"></span><span class="sq" style="background:#0C3860"></span><code>#0C3860</code></div><div class="mini" title="Тёмная слива · #432C54"><span class="dot" style="background:#432C54"></span><span class="bar" style="background:#432C54"></span><span class="sq" style="background:#432C54"></span><code>#432C54</code></div><div class="mini" title="Тёмная малина · #8D135E"><span class="dot" style="background:#8D135E"></span><span class="bar" style="background:#8D135E"></span><span class="sq" style="background:#8D135E"></span><code>#8D135E</code></div><div class="mini" title="Красный · #C94C4C"><span class="dot" style="background:#C94C4C"></span><span class="bar" style="background:#C94C4C"></span><span class="sq" style="background:#C94C4C"></span><code>#C94C4C</code></div><div class="mini" title="Терракотовый · #C66428"><span class="dot" style="background:#C66428"></span><span class="bar" style="background:#C66428"></span><span class="sq" style="background:#C66428"></span><code>#C66428</code></div><div class="mini" title="Охра · #A77E2A"><span class="dot" style="background:#A77E2A"></span><span class="bar" style="background:#A77E2A"></span><span class="sq" style="background:#A77E2A"></span><code>#A77E2A</code></div><div class="mini" title="Оливковый · #76830B"><span class="dot" style="background:#76830B"></span><span class="bar" style="background:#76830B"></span><span class="sq" style="background:#76830B"></span><code>#76830B</code></div><div class="mini" title="Зелёный · #298D49"><span class="dot" style="background:#298D49"></span><span class="bar" style="background:#298D49"></span><span class="sq" style="background:#298D49"></span><code>#298D49</code></div><div class="mini" title="Бирюзовый · #2A9D8F"><span class="dot" style="background:#2A9D8F"></span><span class="bar" style="background:#2A9D8F"></span><span class="sq" style="background:#2A9D8F"></span><code>#2A9D8F</code></div><div class="mini" title="Синий · #1E6FBA"><span class="dot" style="background:#1E6FBA"></span><span class="bar" style="background:#1E6FBA"></span><span class="sq" style="background:#1E6FBA"></span><code>#1E6FBA</code></div><div class="mini" title="Фиалковый · #685E9D"><span class="dot" style="background:#685E9D"></span><span class="bar" style="background:#685E9D"></span><span class="sq" style="background:#685E9D"></span><code>#685E9D</code></div><div class="mini" title="Мальва · #B05D91"><span class="dot" style="background:#B05D91"></span><span class="bar" style="background:#B05D91"></span><span class="sq" style="background:#B05D91"></span><code>#B05D91</code></div><div class="mini" title="Лососевый · #EC8A8B"><span class="dot" style="background:#EC8A8B"></span><span class="bar" style="background:#EC8A8B"></span><span class="sq" style="background:#EC8A8B"></span><code>#EC8A8B</code></div><div class="mini" title="Персиковый · #F4A261"><span class="dot" style="background:#F4A261"></span><span class="bar" style="background:#F4A261"></span><span class="sq" style="background:#F4A261"></span><code>#F4A261</code></div><div class="mini" title="Жёлтый · #F2C94C"><span class="dot" style="background:#F2C94C"></span><span class="bar" style="background:#F2C94C"></span><span class="sq" style="background:#F2C94C"></span><code>#F2C94C</code></div><div class="mini" title="Шалфей · #A7A678"><span class="dot" style="background:#A7A678"></span><span class="bar" style="background:#A7A678"></span><span class="sq" style="background:#A7A678"></span><code>#A7A678</code></div><div class="mini" title="Мятный · #68BD7F"><span class="dot" style="background:#68BD7F"></span><span class="bar" style="background:#68BD7F"></span><span class="sq" style="background:#68BD7F"></span><code>#68BD7F</code></div><div class="mini" title="Морская волна · #7FB4B5"><span class="dot" style="background:#7FB4B5"></span><span class="bar" style="background:#7FB4B5"></span><span class="sq" style="background:#7FB4B5"></span><code>#7FB4B5</code></div><div class="mini" title="Небесный · #5DADE2"><span class="dot" style="background:#5DADE2"></span><span class="bar" style="background:#5DADE2"></span><span class="sq" style="background:#5DADE2"></span><code>#5DADE2</code></div><div class="mini" title="Лавандовый · #858DCA"><span class="dot" style="background:#858DCA"></span><span class="bar" style="background:#858DCA"></span><span class="sq" style="background:#858DCA"></span><code>#858DCA</code></div><div class="mini" title="Орхидея · #C471ED"><span class="dot" style="background:#C471ED"></span><span class="bar" style="background:#C471ED"></span><span class="sq" style="background:#C471ED"></span><code>#C471ED</code></div><div class="mini" title="Уголь · #121212"><span class="dot" style="background:#121212"></span><span class="bar" style="background:#121212"></span><span class="sq" style="background:#121212"></span><code>#121212</code></div></div>
+  </section>
+
+  
+  <section class="group">
+    <div class="group-head"><h2>Тёмные <span>· 9</span></h2><p>Для текста, тонких линий и акцентов с высоким контрастом.</p></div>
+    <div class="grid">
+      
+      <article class="card" data-hex="#651920" title="Нажмите, чтобы скопировать #651920">
+        <div class="swatch" style="background:#651920">
+          
+          <span class="num">01</span>
+        </div>
+        <div class="meta">
+          <div class="name">Бордо</div>
+          <div class="hex"><code>#651920</code><span class="de">ΔE₀₀ к фону 65.1</span></div>
+          <div class="sub">контраст к фону 8.51:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#93340C" title="Нажмите, чтобы скопировать #93340C">
+        <div class="swatch" style="background:#93340C">
+          
+          <span class="num">02</span>
+        </div>
+        <div class="meta">
+          <div class="name">Тёмно-терракотовый</div>
+          <div class="hex"><code>#93340C</code><span class="de">ΔE₀₀ к фону 49.9</span></div>
+          <div class="sub">контраст к фону 5.32:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#5D3C00" title="Нажмите, чтобы скопировать #5D3C00">
+        <div class="swatch" style="background:#5D3C00">
+          
+          <span class="num">03</span>
+        </div>
+        <div class="meta">
+          <div class="name">Умбра</div>
+          <div class="hex"><code>#5D3C00</code><span class="de">ΔE₀₀ к фону 55.9</span></div>
+          <div class="sub">контраст к фону 6.90:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#4A5305" title="Нажмите, чтобы скопировать #4A5305">
+        <div class="swatch" style="background:#4A5305">
+          
+          <span class="num">04</span>
+        </div>
+        <div class="meta">
+          <div class="name">Тёмный оливковый</div>
+          <div class="hex"><code>#4A5305</code><span class="de">ΔE₀₀ к фону 50.8</span></div>
+          <div class="sub">контраст к фону 5.76:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#003E1D" title="Нажмите, чтобы скопировать #003E1D">
+        <div class="swatch" style="background:#003E1D">
+          
+          <span class="num">05</span>
+        </div>
+        <div class="meta">
+          <div class="name">Лесной зелёный</div>
+          <div class="hex"><code>#003E1D</code><span class="de">ΔE₀₀ к фону 65.4</span></div>
+          <div class="sub">контраст к фону 8.54:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#15605D" title="Нажмите, чтобы скопировать #15605D">
+        <div class="swatch" style="background:#15605D">
+          
+          <span class="num">06</span>
+        </div>
+        <div class="meta">
+          <div class="name">Тёмный бирюзовый</div>
+          <div class="hex"><code>#15605D</code><span class="de">ΔE₀₀ к фону 47.8</span></div>
+          <div class="sub">контраст к фону 5.09:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#0C3860" title="Нажмите, чтобы скопировать #0C3860">
+        <div class="swatch" style="background:#0C3860">
+          <span class="badge">из палитры</span>
+          <span class="num">07</span>
+        </div>
+        <div class="meta">
+          <div class="name">Тёмно-синий</div>
+          <div class="hex"><code>#0C3860</code><span class="de">ΔE₀₀ к фону 63.8</span></div>
+          <div class="sub">контраст к фону 8.33:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#432C54" title="Нажмите, чтобы скопировать #432C54">
+        <div class="swatch" style="background:#432C54">
+          
+          <span class="num">08</span>
+        </div>
+        <div class="meta">
+          <div class="name">Тёмная слива</div>
+          <div class="hex"><code>#432C54</code><span class="de">ΔE₀₀ к фону 64.6</span></div>
+          <div class="sub">контраст к фону 8.44:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#8D135E" title="Нажмите, чтобы скопировать #8D135E">
+        <div class="swatch" style="background:#8D135E">
+          
+          <span class="num">09</span>
+        </div>
+        <div class="meta">
+          <div class="name">Тёмная малина</div>
+          <div class="hex"><code>#8D135E</code><span class="de">ΔE₀₀ к фону 55.6</span></div>
+          <div class="sub">контраст к фону 6.10:1</div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="group">
+    <div class="group-head"><h2>Средние <span>· 9</span></h2><p>Основные цвета для заливок, графиков, тегов.</p></div>
+    <div class="grid">
+      
+      <article class="card" data-hex="#C94C4C" title="Нажмите, чтобы скопировать #C94C4C">
+        <div class="swatch" style="background:#C94C4C">
+          <span class="badge">из палитры</span>
+          <span class="num">10</span>
+        </div>
+        <div class="meta">
+          <div class="name">Красный</div>
+          <div class="hex"><code>#C94C4C</code><span class="de">ΔE₀₀ к фону 37.9</span></div>
+          <div class="sub">контраст к фону 3.15:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#C66428" title="Нажмите, чтобы скопировать #C66428">
+        <div class="swatch" style="background:#C66428">
+          
+          <span class="num">11</span>
+        </div>
+        <div class="meta">
+          <div class="name">Терракотовый</div>
+          <div class="hex"><code>#C66428</code><span class="de">ΔE₀₀ к фону 34.8</span></div>
+          <div class="sub">контраст к фону 2.77:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#A77E2A" title="Нажмите, чтобы скопировать #A77E2A">
+        <div class="swatch" style="background:#A77E2A">
+          
+          <span class="num">12</span>
+        </div>
+        <div class="meta">
+          <div class="name">Охра</div>
+          <div class="hex"><code>#A77E2A</code><span class="de">ΔE₀₀ к фону 31.4</span></div>
+          <div class="sub">контраст к фону 2.57:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#76830B" title="Нажмите, чтобы скопировать #76830B">
+        <div class="swatch" style="background:#76830B">
+          
+          <span class="num">13</span>
+        </div>
+        <div class="meta">
+          <div class="name">Оливковый</div>
+          <div class="hex"><code>#76830B</code><span class="de">ΔE₀₀ к фону 35.7</span></div>
+          <div class="sub">контраст к фону 2.90:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#298D49" title="Нажмите, чтобы скопировать #298D49">
+        <div class="swatch" style="background:#298D49">
+          <span class="badge">из палитры</span>
+          <span class="num">14</span>
+        </div>
+        <div class="meta">
+          <div class="name">Зелёный</div>
+          <div class="hex"><code>#298D49</code><span class="de">ΔE₀₀ к фону 37.0</span></div>
+          <div class="sub">контраст к фону 2.91:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#2A9D8F" title="Нажмите, чтобы скопировать #2A9D8F">
+        <div class="swatch" style="background:#2A9D8F">
+          <span class="badge">из палитры</span>
+          <span class="num">15</span>
+        </div>
+        <div class="meta">
+          <div class="name">Бирюзовый</div>
+          <div class="hex"><code>#2A9D8F</code><span class="de">ΔE₀₀ к фону 32.3</span></div>
+          <div class="sub">контраст к фону 2.31:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#1E6FBA" title="Нажмите, чтобы скопировать #1E6FBA">
+        <div class="swatch" style="background:#1E6FBA">
+          <span class="badge">из палитры</span>
+          <span class="num">16</span>
+        </div>
+        <div class="meta">
+          <div class="name">Синий</div>
+          <div class="hex"><code>#1E6FBA</code><span class="de">ΔE₀₀ к фону 41.9</span></div>
+          <div class="sub">контраст к фону 3.61:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#685E9D" title="Нажмите, чтобы скопировать #685E9D">
+        <div class="swatch" style="background:#685E9D">
+          <span class="badge">из палитры</span>
+          <span class="num">17</span>
+        </div>
+        <div class="meta">
+          <div class="name">Фиалковый</div>
+          <div class="hex"><code>#685E9D</code><span class="de">ΔE₀₀ к фону 42.9</span></div>
+          <div class="sub">контраст к фону 3.96:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#B05D91" title="Нажмите, чтобы скопировать #B05D91">
+        <div class="swatch" style="background:#B05D91">
+          
+          <span class="num">18</span>
+        </div>
+        <div class="meta">
+          <div class="name">Мальва</div>
+          <div class="hex"><code>#B05D91</code><span class="de">ΔE₀₀ к фону 37.6</span></div>
+          <div class="sub">контраст к фону 3.02:1</div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="group">
+    <div class="group-head"><h2>Светлые <span>· 9</span></h2><p>Для крупных заливок и маркеров; для тонких линий и текста на фоне #DCD6D0 слабоваты по яркости.</p></div>
+    <div class="grid">
+      
+      <article class="card" data-hex="#EC8A8B" title="Нажмите, чтобы скопировать #EC8A8B">
+        <div class="swatch" style="background:#EC8A8B">
+          
+          <span class="num">19</span>
+        </div>
+        <div class="meta">
+          <div class="name">Лососевый</div>
+          <div class="hex"><code>#EC8A8B</code><span class="de">ΔE₀₀ к фону 26.0</span></div>
+          <div class="sub">контраст к фону 1.70:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#F4A261" title="Нажмите, чтобы скопировать #F4A261">
+        <div class="swatch" style="background:#F4A261">
+          <span class="badge">из палитры</span>
+          <span class="num">20</span>
+        </div>
+        <div class="meta">
+          <div class="name">Персиковый</div>
+          <div class="hex"><code>#F4A261</code><span class="de">ΔE₀₀ к фону 23.3</span></div>
+          <div class="sub">контраст к фону 1.43:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#F2C94C" title="Нажмите, чтобы скопировать #F2C94C">
+        <div class="swatch" style="background:#F2C94C">
+          <span class="badge">из палитры</span>
+          <span class="num">21</span>
+        </div>
+        <div class="meta">
+          <div class="name">Жёлтый</div>
+          <div class="hex"><code>#F2C94C</code><span class="de">ΔE₀₀ к фону 24.3</span></div>
+          <div class="sub">контраст к фону 1.10:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#A7A678" title="Нажмите, чтобы скопировать #A7A678">
+        <div class="swatch" style="background:#A7A678">
+          
+          <span class="num">22</span>
+        </div>
+        <div class="meta">
+          <div class="name">Шалфей</div>
+          <div class="hex"><code>#A7A678</code><span class="de">ΔE₀₀ к фону 20.0</span></div>
+          <div class="sub">контраст к фону 1.74:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#68BD7F" title="Нажмите, чтобы скопировать #68BD7F">
+        <div class="swatch" style="background:#68BD7F">
+          
+          <span class="num">23</span>
+        </div>
+        <div class="meta">
+          <div class="name">Мятный</div>
+          <div class="hex"><code>#68BD7F</code><span class="de">ΔE₀₀ к фону 27.2</span></div>
+          <div class="sub">контраст к фону 1.59:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#7FB4B5" title="Нажмите, чтобы скопировать #7FB4B5">
+        <div class="swatch" style="background:#7FB4B5">
+          
+          <span class="num">24</span>
+        </div>
+        <div class="meta">
+          <div class="name">Морская волна</div>
+          <div class="hex"><code>#7FB4B5</code><span class="de">ΔE₀₀ к фону 22.3</span></div>
+          <div class="sub">контраст к фону 1.60:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#5DADE2" title="Нажмите, чтобы скопировать #5DADE2">
+        <div class="swatch" style="background:#5DADE2">
+          <span class="badge">из палитры</span>
+          <span class="num">25</span>
+        </div>
+        <div class="meta">
+          <div class="name">Небесный</div>
+          <div class="hex"><code>#5DADE2</code><span class="de">ΔE₀₀ к фону 27.1</span></div>
+          <div class="sub">контраст к фону 1.71:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#858DCA" title="Нажмите, чтобы скопировать #858DCA">
+        <div class="swatch" style="background:#858DCA">
+          
+          <span class="num">26</span>
+        </div>
+        <div class="meta">
+          <div class="name">Лавандовый</div>
+          <div class="hex"><code>#858DCA</code><span class="de">ΔE₀₀ к фону 30.1</span></div>
+          <div class="sub">контраст к фону 2.19:1</div>
+        </div>
+      </article>
+      <article class="card" data-hex="#C471ED" title="Нажмите, чтобы скопировать #C471ED">
+        <div class="swatch" style="background:#C471ED">
+          <span class="badge">из палитры</span>
+          <span class="num">27</span>
+        </div>
+        <div class="meta">
+          <div class="name">Орхидея</div>
+          <div class="hex"><code>#C471ED</code><span class="de">ΔE₀₀ к фону 36.0</span></div>
+          <div class="sub">контраст к фону 2.10:1</div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="group">
+    <div class="group-head"><h2>Нейтральный <span>· 1</span></h2><p>Почти чёрный — текст, оси, разделители.</p></div>
+    <div class="grid">
+      
+      <article class="card" data-hex="#121212" title="Нажмите, чтобы скопировать #121212">
+        <div class="swatch" style="background:#121212">
+          <span class="badge">из палитры</span>
+          <span class="num">28</span>
+        </div>
+        <div class="meta">
+          <div class="name">Уголь</div>
+          <div class="hex"><code>#121212</code><span class="de">ΔE₀₀ к фону 77.1</span></div>
+          <div class="sub">контраст к фону 13.00:1</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    ΔE₀₀ — цветовое различие CIEDE2000 (расчёт по Lab из sRGB). Контраст — по WCAG 2.x (отношение яркостей). Порог заметности ≈ 2; различие ΔE₀₀ ≥ 10–15 считается уверенно различимым.
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  const toast = document.getElementById('toast');
+  let t;
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(t);
+    t = setTimeout(() => toast.classList.remove('show'), 1400);
+  }
+  document.querySelectorAll('.card').forEach(card => {
+    function copy() {
+      const hex = card.dataset.hex;
+      const done = () => showToast('Скопировано: ' + hex);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hex).then(done, () => fallback(hex, done));
+      } else fallback(hex, done);
+    }
+    function fallback(hex, done) {
+      const ta = document.createElement('textarea');
+      ta.value = hex; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    card.tabIndex = 0;
+    card.addEventListener('click', copy);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); } });
+  });
+</script>
+</body>
+</html>

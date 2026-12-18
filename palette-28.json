@@ -1,0 +1,269 @@
+{
+  "background": "#DCD6D0",
+  "stats": {
+    "count": 28,
+    "fromPalette": 11,
+    "minPairDE": 13.36,
+    "minPair": [
+      "#2A9D8F",
+      "#7FB4B5"
+    ],
+    "minBgDE": 20,
+    "minContrast": 1.1,
+    "maxContrast": 13
+  },
+  "colors": [
+    {
+      "n": 1,
+      "name": "Бордо",
+      "hex": "#651920",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 8.51,
+      "deltaE00ToBg": 65.1
+    },
+    {
+      "n": 2,
+      "name": "Тёмно-терракотовый",
+      "hex": "#93340C",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 5.32,
+      "deltaE00ToBg": 49.9
+    },
+    {
+      "n": 3,
+      "name": "Умбра",
+      "hex": "#5D3C00",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 6.9,
+      "deltaE00ToBg": 55.9
+    },
+    {
+      "n": 4,
+      "name": "Тёмный оливковый",
+      "hex": "#4A5305",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 5.76,
+      "deltaE00ToBg": 50.8
+    },
+    {
+      "n": 5,
+      "name": "Лесной зелёный",
+      "hex": "#003E1D",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 8.54,
+      "deltaE00ToBg": 65.4
+    },
+    {
+      "n": 6,
+      "name": "Тёмный бирюзовый",
+      "hex": "#15605D",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 5.09,
+      "deltaE00ToBg": 47.8
+    },
+    {
+      "n": 7,
+      "name": "Тёмно-синий",
+      "hex": "#0C3860",
+      "group": "deep",
+      "fromPalette": true,
+      "contrastOnBg": 8.33,
+      "deltaE00ToBg": 63.8
+    },
+    {
+      "n": 8,
+      "name": "Тёмная слива",
+      "hex": "#432C54",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 8.44,
+      "deltaE00ToBg": 64.6
+    },
+    {
+      "n": 9,
+      "name": "Тёмная малина",
+      "hex": "#8D135E",
+      "group": "deep",
+      "fromPalette": false,
+      "contrastOnBg": 6.1,
+      "deltaE00ToBg": 55.6
+    },
+    {
+      "n": 10,
+      "name": "Красный",
+      "hex": "#C94C4C",
+      "group": "mid",
+      "fromPalette": true,
+      "contrastOnBg": 3.15,
+      "deltaE00ToBg": 37.9
+    },
+    {
+      "n": 11,
+      "name": "Терракотовый",
+      "hex": "#C66428",
+      "group": "mid",
+      "fromPalette": false,
+      "contrastOnBg": 2.77,
+      "deltaE00ToBg": 34.8
+    },
+    {
+      "n": 12,
+      "name": "Охра",
+      "hex": "#A77E2A",
+      "group": "mid",
+      "fromPalette": false,
+      "contrastOnBg": 2.57,
+      "deltaE00ToBg": 31.4
+    },
+    {
+      "n": 13,
+      "name": "Оливковый",
+      "hex": "#76830B",
+      "group": "mid",
+      "fromPalette": false,
+      "contrastOnBg": 2.9,
+      "deltaE00ToBg": 35.7
+    },
+    {
+      "n": 14,
+      "name": "Зелёный",
+      "hex": "#298D49",
+      "group": "mid",
+      "fromPalette": true,
+      "contrastOnBg": 2.91,
+      "deltaE00ToBg": 37
+    },
+    {
+      "n": 15,
+      "name": "Бирюзовый",
+      "hex": "#2A9D8F",
+      "group": "mid",
+      "fromPalette": true,
+      "contrastOnBg": 2.31,
+      "deltaE00ToBg": 32.3
+    },
+    {
+      "n": 16,
+      "name": "Синий",
+      "hex": "#1E6FBA",
+      "group": "mid",
+      "fromPalette": true,
+      "contrastOnBg": 3.61,
+      "deltaE00ToBg": 41.9
+    },
+    {
+      "n": 17,
+      "name": "Фиалковый",
+      "hex": "#685E9D",
+      "group": "mid",
+      "fromPalette": true,
+      "contrastOnBg": 3.96,
+      "deltaE00ToBg": 42.9
+    },
+    {
+      "n": 18,
+      "name": "Мальва",
+      "hex": "#B05D91",
+      "group": "mid",
+      "fromPalette": false,
+      "contrastOnBg": 3.02,
+      "deltaE00ToBg": 37.6
+    },
+    {
+      "n": 19,
+      "name": "Лососевый",
+      "hex": "#EC8A8B",
+      "group": "light",
+      "fromPalette": false,
+      "contrastOnBg": 1.7,
+      "deltaE00ToBg": 26
+    },
+    {
+      "n": 20,
+      "name": "Персиковый",
+      "hex": "#F4A261",
+      "group": "light",
+      "fromPalette": true,
+      "contrastOnBg": 1.43,
+      "deltaE00ToBg": 23.3
+    },
+    {
+      "n": 21,
+      "name": "Жёлтый",
+      "hex": "#F2C94C",
+      "group": "light",
+      "fromPalette": true,
+      "contrastOnBg": 1.1,
+      "deltaE00ToBg": 24.3
+    },
+    {
+      "n": 22,
+      "name": "Шалфей",
+      "hex": "#A7A678",
+      "group": "light",
+      "fromPalette": false,
+      "contrastOnBg": 1.74,
+      "deltaE00ToBg": 20
+    },
+    {
+      "n": 23,
+      "name": "Мятный",
+      "hex": "#68BD7F",
+      "group": "light",
+      "fromPalette": false,
+      "contrastOnBg": 1.59,
+      "deltaE00ToBg": 27.2
+    },
+    {
+      "n": 24,
+      "name": "Морская волна",
+      "hex": "#7FB4B5",
+      "group": "light",
+      "fromPalette": false,
+      "contrastOnBg": 1.6,
+      "deltaE00ToBg": 22.3
+    },
+    {
+      "n": 25,
+      "name": "Небесный",
+      "hex": "#5DADE2",
+      "group": "light",
+      "fromPalette": true,
+      "contrastOnBg": 1.71,
+      "deltaE00ToBg": 27.1
+    },
+    {
+      "n": 26,
+      "name": "Лавандовый",
+      "hex": "#858DCA",
+      "group": "light",
+      "fromPalette": false,
+      "contrastOnBg": 2.19,
+      "deltaE00ToBg": 30.1
+    },
+    {
+      "n": 27,
+      "name": "Орхидея",
+      "hex": "#C471ED",
+      "group": "light",
+      "fromPalette": true,
+      "contrastOnBg": 2.1,
+      "deltaE00ToBg": 36
+    },
+    {
+      "n": 28,
+      "name": "Уголь",
+      "hex": "#121212",
+      "group": "neutral",
+      "fromPalette": true,
+      "contrastOnBg": 13,
+      "deltaE00ToBg": 77.1
+    }
+  ]
+}

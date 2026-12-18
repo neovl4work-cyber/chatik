@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АДКЗ — интерактивные характеристики</title>
+<style>
+  :root {
+    --bg: #DCD6D0;
+    --ink: #1D2A38;
+    --muted: #5d6b7c;
+    --panel: #F7F4EF;
+    --card: #FCFAF7;
+    --plot: #F4F0E9;
+    --line: rgba(29, 42, 56, .13);
+    --accent: #0C3860;
+    --blue: #1E6FBA;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.45 "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  }
+  .top { max-width: 1580px; margin: 0 auto; padding: 22px 20px 4px; }
+  .top h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.02em; color: var(--accent); }
+  .top p { margin: 0; max-width: 1120px; color: #3f5268; }
+  .layout {
+    max-width: 1580px; margin: 0 auto; padding: 14px 20px 44px;
+    display: grid; grid-template-columns: 352px minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  .sidebar {
+    position: sticky; top: 12px; display: flex; flex-direction: column; gap: 12px;
+    max-height: calc(100vh - 24px); overflow: auto; padding-right: 3px; scrollbar-width: thin;
+  }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 13px 14px 11px; box-shadow: 0 2px 10px rgba(29, 42, 56, .04);
+  }
+  .panel h2 {
+    margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    color: #5a6a7d; font-weight: 700;
+  }
+  .ctl { display: block; margin: 0 0 9px; }
+  .ctl:last-child { margin-bottom: 2px; }
+  .ctl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+  .ctl-name { font-size: 13px; color: #31445a; }
+  .ctl-name small { color: #7a8796; font-size: 11.5px; }
+  .val { font: 600 13px ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--accent); white-space: nowrap; }
+  input[type=range] { width: 100%; height: 20px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+  input[type=range]:disabled { cursor: not-allowed; }
+  .ctl.disabled { opacity: .48; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); font: inherit; outline: none;
+  }
+  select:focus, input[type=range]:focus-visible { outline: 2px solid rgba(30, 111, 186, .45); outline-offset: 2px; }
+  .readout {
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.6);
+    border: 1px dashed rgba(29,42,56,.16); font-size: 12.5px; color: #3f5268;
+  }
+  .readout b { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    font: 600 13px "Segoe UI", sans-serif; border-radius: 10px; padding: 8px 12px; cursor: pointer;
+    border: 1px solid rgba(29,42,56,.18); background: #fff; color: var(--ink); transition: .12s ease;
+  }
+  button:hover { background: #f0ebe4; transform: translateY(-1px); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #124775; }
+  button.ghost { background: transparent; }
+  .ref-info { margin-top: 8px; font-size: 12px; color: #5a6a7d; line-height: 1.4; }
+  .ref-info.active { color: #0C3860; }
+  .formula { font-size: 12px; color: #4a5a6e; line-height: 1.5; }
+  .formula code {
+    font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; color: #1D2A38;
+    background: rgba(255,255,255,.65); padding: 1px 4px; border-radius: 5px; white-space: nowrap;
+  }
+  .formula p { margin: 0 0 6px; }
+  .formula p:last-child { margin-bottom: 0; }
+
+  main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .warn {
+    display: none; padding: 11px 14px; border-radius: 12px; font-size: 13.5px;
+    background: #FBEAE7; border: 1px solid rgba(201, 76, 76, .35); color: #7c2a22;
+  }
+  .warn.show { display: block; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 8px 11px 9px;
+    box-shadow: 0 1px 5px rgba(29,42,56,.035);
+  }
+  .kpi .k { font-size: 11px; color: #67768a; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .v { font: 700 19px/1.25 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--accent); margin-top: 1px; }
+  .kpi .v small { font: 600 11px ui-monospace, Consolas, monospace; color: #5a6a7d; margin-left: 3px; }
+  .limits {
+    display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline;
+    background: rgba(255,255,255,.36); border: 1px solid var(--line); border-radius: 13px;
+    padding: 8px 13px; font-size: 12.5px; color: #3f5268;
+  }
+  .limits b { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
+  .limits .sep { color: #9aa4b0; }
+
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
+  .chart-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 6px;
+    box-shadow: 0 2px 10px rgba(29,42,56,.04); min-width: 0;
+  }
+  .chart-card h3 { margin: 0; font-size: 15.5px; color: var(--ink); letter-spacing: -.01em; }
+  .chart-card .sub { margin: 2px 0 7px; font-size: 12px; color: #68778a; min-height: 17px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 3px 13px; margin: 0 0 4px; font-size: 11.5px; color: #485a6e; min-height: 16px; }
+  .lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .sw { display: inline-block; flex: none; }
+  .sw.line, .sw.dash { width: 19px; height: 0; border-top: 2.5px solid; }
+  .sw.dash { border-top-style: dashed; }
+  .sw.vline { width: 0; height: 13px; border-left: 2px dashed; }
+  .sw.dot, .sw.square, .sw.diamond { width: 9px; height: 9px; border-radius: 50%; }
+  .sw.square { border-radius: 2px; }
+  .sw.diamond { border-radius: 1px; transform: rotate(45deg) scale(.86); }
+  .canvas-wrap { position: relative; width: 100%; height: 292px; }
+  .canvas-wrap canvas { display: block; width: 100%; height: 100%; border-radius: 10px; touch-action: none; }
+
+  .energy { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px 13px; box-shadow: 0 2px 10px rgba(29,42,56,.04); }
+  .energy h2 { margin: 0 0 3px; font-size: 16px; color: var(--ink); }
+  .energy .sub { margin: 0 0 11px; font-size: 12.5px; color: #68778a; }
+  .ebar { display: flex; height: 34px; border-radius: 9px; overflow: hidden; background: #e9e3db; border: 1px solid rgba(29,42,56,.12); }
+  .ebar > div { height: 100%; transition: width .18s ease; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11.5px; font-weight: 700; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .elegend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 12.5px; color: #3f5268; }
+  .elegend .el { display: inline-flex; align-items: center; gap: 6px; }
+  .elegend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .elegend b { font-family: ui-monospace, Consolas, monospace; color: var(--ink); }
+  .efoot { margin-top: 8px; font-size: 12px; color: #68778a; }
+  footer.note { color: #5a6a7d; font-size: 12.5px; line-height: 1.5; padding: 2px 2px 0; }
+  footer.note p { margin: 0 0 4px; }
+
+  .tooltip {
+    position: fixed; z-index: 100; pointer-events: none; opacity: 0; transition: opacity .08s ease;
+    max-width: 320px; background: #1D2A38; color: #fff; border-radius: 10px; padding: 8px 10px;
+    font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip b { color: #fff; font-size: 12.5px; }
+  .tooltip .tt-val { color: #d7e0ea; font-family: ui-monospace, Consolas, monospace; }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; overflow: visible; }
+    .charts { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .top { padding: 16px 12px 2px; }
+    .top h1 { font-size: 21px; }
+    .layout { padding: 10px 12px 30px; }
+    .charts { grid-template-columns: minmax(0, 1fr); }
+    .canvas-wrap { height: 260px; }
+    .kpi .v { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>АДКЗ — интерактивные характеристики</h1>
+  <p>Виртуальный стенд: меняйте частоту и напряжение питания, число полюсов, сопротивления и реактивности схемы замещения, момент нагрузки — графики МХ, ЭМХ, скольжения, токов, КПД и мощностей перестраиваются сразу. Серым пунктиром по умолчанию показаны кривые при номинальных параметрах (f₁ = 50 Гц, U₁ = 380 В, исходная схема замещения); можно также запомнить как эталон любые текущие кривые.</p>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="panel">
+      <h2>Питание</h2>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Частота f₁, Гц</span><output class="val" id="out-f">50</output></div>
+        <input type="range" id="in-f" min="5" max="60" step="0.5" value="50">
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Закон напряжения</span></div>
+        <select id="in-mode">
+          <option value="uf">U/f = const (авто)</option>
+          <option value="manual">Ручное U₁</option>
+        </select>
+      </label>
+      <label class="ctl" id="row-Upct">
+        <div class="ctl-top"><span class="ctl-name">Напряжение U₁ <small>от Uном = 380 В</small></span><output class="val" id="out-Upct">100%</output></div>
+        <input type="range" id="in-Upct" min="10" max="110" step="1" value="100">
+      </label>
+      <div class="readout">Сейчас: <b id="ro-U">380 В</b> линейное · <b id="ro-Uph">219 В</b> фазное · <b id="ro-n0">1500</b> об/мин синхронная</div>
+    </div>
+
+    <div class="panel">
+      <h2>Двигатель (схема замещения на фазу)</h2>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Число пар полюсов p</span></div>
+        <select id="in-p">
+          <option value="1">1 — 3000 об/мин</option>
+          <option value="2" selected>2 — 1500 об/мин</option>
+          <option value="3">3 — 1000 об/мин</option>
+          <option value="4">4 — 750 об/мин</option>
+        </select>
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">R₁ — сопротивление статора, Ом</span><output class="val" id="out-r1">2,00</output></div>
+        <input type="range" id="in-r1" min="0.2" max="8" step="0.05" value="2">
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name" title="Приведённое к статору активное сопротивление ротора">R₂′ — сопротивление ротора, Ом</span><output class="val" id="out-r2">1,80</output></div>
+        <input type="range" id="in-r2" min="0.2" max="8" step="0.05" value="1.8">
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">X₁ — реактивность статора, Ом</span><output class="val" id="out-x1">4,2</output></div>
+        <input type="range" id="in-x1" min="0.5" max="20" step="0.1" value="4.2">
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name" title="Приведённое к статору индуктивное сопротивление ротора">X₂′ — реактивность ротора, Ом</span><output class="val" id="out-x2">5,2</output></div>
+        <input type="range" id="in-x2" min="0.5" max="20" step="0.1" value="5.2">
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Xм — реактивность намагничивания, Ом</span><output class="val" id="out-xm">140</output></div>
+        <input type="range" id="in-xm" min="20" max="400" step="5" value="140">
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Rм — потери в стали, Ом</span><output class="val" id="out-rm">2400</output></div>
+        <input type="range" id="in-rm" min="300" max="8000" step="50" value="2400">
+      </label>
+    </div>
+
+    <div class="panel">
+      <h2>Нагрузка на валу</h2>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Характер нагрузки</span></div>
+        <select id="in-loadType">
+          <option value="const">Постоянный момент: Mс = const</option>
+          <option value="fan">Вентилятор: Mс ∝ ω²</option>
+        </select>
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Момент нагрузки Mс, Н·м</span><output class="val" id="out-Mc">12,0</output></div>
+        <input type="range" id="in-Mc" min="0" max="80" step="0.5" value="12">
+      </label>
+      <div class="readout" id="load-hint">Для вентиляторной нагрузки Mс задан при ω = ω₀.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Сравнение с номиналом / эталоном</h2>
+      <div class="btns">
+        <button class="primary" id="btn-snap" type="button">Запомнить как эталон</button>
+        <button class="ghost" id="btn-nominal" type="button">Вернуть номинал</button>
+        <button class="ghost" id="btn-clear-ref" type="button">Скрыть пунктир</button>
+        <button class="ghost" id="btn-reset" type="button">Сбросить параметры</button>
+      </div>
+      <div class="ref-info" id="ref-info">Пунктир — номинал.</div>
+    </div>
+
+    <div class="panel formula">
+      <h2>Модель и формулы</h2>
+      <p>Т-образная схема замещения на фазу: <code>Uф = U₁ / √3</code>, <code>ω₀ = 2π·f₁ / p</code>, <code>s = (ω₀ − ω) / ω₀</code>. Реактивности пересчитываются от 50 Гц: <code>X(f₁) = X·f₁/50</code>.</p>
+      <p><code>M = 3·I₂′²·(R₂′/s) / ω₀</code>; <code>P₁ = 3·Uф·I₁·cos φ₁</code>; <code>Pэм = M·ω₀</code>; <code>ΔPэл2 = s·Pэм</code>; <code>P₂ = (1 − s)·Pэм</code>.</p>
+      <p>Насыщение магнитной цепи не учитывается; механические и добавочные потери в модели не заданы, поэтому <code>P₂</code> — это полная механическая мощность <code>Pмех</code>, а <code>ΔP∑ = ΔPэл1 + ΔPст + ΔPэл2</code>.</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="warn" id="warn"></div>
+    <section class="kpis" id="kpis" aria-live="polite"></section>
+    <section class="limits" id="limits"></section>
+    <section class="charts" id="charts"></section>
+    <section class="energy">
+      <h2>Энергетическая диаграмма в рабочей точке</h2>
+      <p class="sub" id="energy-sub">Соотношение полезной мощности и потерь при текущей нагрузке.</p>
+      <div class="ebar" id="ebar"></div>
+      <div class="elegend" id="elegend"></div>
+      <div class="efoot" id="efoot"></div>
+    </section>
+    <footer class="note">
+      <p>Кривые построены по аналитической модели асинхронного двигателя с короткозамкнутым ротором. Значения момента — электромагнитный момент (как оценка момента в преобразователе частоты); момент на валу меньше на механические потери, не входящие в модель.</p>
+      <p>Наведите курсор на график, чтобы увидеть значения в ближайшей точке. Для лабораторных работ: устойчивый участок — <code>0 ≤ s ≤ sкр</code>, ветвь <code>s &gt; sкр</code> показана на графиках M(s), I(s) и P(s).</p>
+    </footer>
+  </main>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const F_NOM = 50;
+  const U_NOM = 380;
+  const DEFAULTS = {
+    f: 50, mode: 'uf', Upct: 100, p: 2,
+    r1: 2.0, r2: 1.8, x1: 4.2, x2: 5.2, xm: 140, rm: 2400,
+    loadType: 'const', Mc: 12
+  };
+  let state = Object.assign({}, DEFAULTS);
+  let reference = null; // { meta: string, byChart: {id: [{name, points}]} }
+
+  const fmt = (v, d) => {
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    const s = Number(v).toFixed(d === undefined ? 1 : d);
+    return s.replace('.', ',').replace('-', '−');
+  };
+  const $ = id => document.getElementById(id);
+
+  // ---------- физическая модель ----------
+  function Uline(st) {
+    if (st.mode === 'uf') return st.f <= F_NOM ? U_NOM * st.f / F_NOM : U_NOM;
+    return U_NOM * st.Upct / 100;
+  }
+
+  function calcPoint(st, s) {
+    const U1 = Uline(st);
+    const Uph = U1 / Math.sqrt(3);
+    const kf = st.f / F_NOM;
+    const x1 = st.x1 * kf, x2 = st.x2 * kf, xm = st.xm * kf, rm = st.rm;
+    const w0 = 2 * Math.PI * st.f / st.p;
+    const ss = Math.abs(s) < 1e-9 ? 1e-9 : s;
+
+    // Zm = rm || (j·xm)
+    const ymRe = 1 / rm, ymIm = -1 / xm;
+    const denM = ymRe * ymRe + ymIm * ymIm;
+    const zmRe = ymRe / denM, zmIm = -ymIm / denM;
+
+    // Z2 = r2/ss + j·x2
+    const z2Re = st.r2 / ss, z2Im = x2;
+
+    // Zp = Zm·Z2 / (Zm + Z2)
+    const numRe = zmRe * z2Re - zmIm * z2Im;
+    const numIm = zmRe * z2Im + zmIm * z2Re;
+    const denRe = zmRe + z2Re, denIm = zmIm + z2Im;
+    const den2 = denRe * denRe + denIm * denIm;
+    const zpRe = (numRe * denRe + numIm * denIm) / den2;
+    const zpIm = (numIm * denRe - numRe * denIm) / den2;
+
+    // I1 = Uph / (Z1 + Zp)
+    const ztRe = st.r1 + zpRe, ztIm = x1 + zpIm;
+    const zt2 = ztRe * ztRe + ztIm * ztIm;
+    const i1Re = Uph * ztRe / zt2, i1Im = -Uph * ztIm / zt2;
+    const I1 = Math.hypot(i1Re, i1Im);
+
+    // Upar = I1·Zp
+    const upRe = i1Re * zpRe - i1Im * zpIm;
+    const upIm = i1Re * zpIm + i1Im * zpRe;
+    const up2 = upRe * upRe + upIm * upIm;
+
+    // I2' = Upar / Z2
+    const z2m = z2Re * z2Re + z2Im * z2Im;
+    const i2Re = (upRe * z2Re + upIm * z2Im) / z2m;
+    const i2Im = (upIm * z2Re - upRe * z2Im) / z2m;
+    const I2 = Math.hypot(i2Re, i2Im);
+
+    const I0 = Math.sqrt(up2) / Math.hypot(zmRe, zmIm);
+    const Pag = 3 * I2 * I2 * st.r2 / ss;          // электромагнитная мощность
+    const M = Pag / w0;
+    const P1 = 3 * Uph * i1Re;                      // 3·Uph·I1·cosφ
+    const Pcu1 = 3 * I1 * I1 * st.r1;
+    const Pcore = 3 * up2 / rm;
+    const Pcu2 = Pag * s;
+    const Pmech = Pag - Pcu2;
+    const P2 = Pmech;
+    const eta = P1 > 1e-9 ? P2 / P1 : 0;
+    const cosfi = (3 * Uph * I1) > 1e-9 ? P1 / (3 * Uph * I1) : 0;
+    const w = w0 * (1 - s);
+    return { s, w, w0, M, I1, I2, I0, P1, Pcu1, Pcore, Pcu2, Pag, Pmech, P2, eta, cosfi };
+  }
+
+  function derive(st) {
+    const w0 = 881; // placeholder replaced below
+    const syn = 2 * Math.PI * st.f / st.p;
+    const U1 = Uline(st);
+
+    // ветвь для MX / EMX: s от -0.2 до 1
+    const motorPts = [];
+    const NM = 320;
+    for (let i = 0; i <= NM; i++) {
+      const s = -0.2 + 1.2 * i / NM;
+      motorPts.push(calcPoint(st, s));
+    }
+    // s-серия 0..1
+    const sPts = [];
+    const NS = 260;
+    for (let i = 0; i <= NS; i++) sPts.push(calcPoint(st, i / NS));
+
+    const noLoad = calcPoint(st, 0);
+    const start = calcPoint(st, 1);
+
+    // критическая точка на двигательной ветви
+    let crit = null;
+    for (let s = 0.0008; s <= 1.0001; s += 0.001) {
+      const p = calcPoint(st, Math.min(s, 1));
+      if (!crit || p.M > crit.M) crit = Object.assign({}, p, { s: Math.min(s, 1) });
+    }
+
+    const loadM = w => st.loadType === 'const' ? st.Mc : st.Mc * Math.pow(Math.max(0, w) / syn, 2);
+
+    // рабочая точка: первое пересечение M_эм(s) с Mс(ω) при движении от s=0
+    let op = null, sOp = null;
+    if (st.Mc <= 1e-9) {
+      sOp = 0;
+      op = Object.assign({}, noLoad, { s: 0, w: syn, M: 0 });
+    } else {
+      let prevS = 1e-9;
+      let prevDiff = calcPoint(st, 0).M - loadM(syn);
+      const steps = 1600, sEnd = 0.9995;
+      for (let i = 1; i <= steps; i++) {
+        const s = sEnd * i / steps;
+        const p = calcPoint(st, s);
+        const diff = p.M - loadM(p.w);
+        if (prevDiff < 0 && diff >= 0) {
+          let a = prevS, b = s;
+          for (let k = 0; k < 48; k++) {
+            const m = (a + b) / 2;
+            const pm = calcPoint(st, m);
+            const fm = pm.M - loadM(pm.w);
+            if (fm < 0) a = m; else b = m;
+          }
+          sOp = (a + b) / 2;
+          op = calcPoint(st, sOp);
+          break;
+        }
+        prevS = s; prevDiff = diff;
+      }
+    }
+
+    return { w0: syn, U1, Uph: U1 / Math.sqrt(3), motorPts, sPts, noLoad, start, crit, op, sOp, loadM };
+  }
+
+  // ---------- построение данных графиков ----------
+  const C = {
+    red: '#C94C4C', blue: '#1E6FBA', teal: '#2A9D8F', orange: '#C66428', green: '#298D49',
+    violet: '#685E9D', ochre: '#B8860B', dark: '#1D2A38', pink: '#E54182', gray: '#6B7280'
+  };
+
+  function buildChartData(comp) {
+    const st = state;
+    const { w0, motorPts, sPts, crit, op, sOp, loadM, start } = comp;
+    const res = {};
+
+    const opTip = op
+      ? 's = ' + fmt(op.s * 100, 2) + ' %, n = ' + fmt(op.w * 30 / Math.PI, 0) + ' об/мин, M = ' + fmt(op.M, 2) + ' Н·м, I₁ = ' + fmt(op.I1, 2) + ' А'
+      : '';
+    const critTip = 'sкр = ' + fmt(crit.s * 100, 1) + ' %, Mmax = ' + fmt(crit.M, 2) + ' Н·м, ω = ' + fmt(crit.w, 1) + ' рад/с';
+    const startTip = 'Mпуск = ' + fmt(start.M, 2) + ' Н·м, Iпуск = ' + fmt(start.I1, 2) + ' А';
+
+    // 1. Механическая характеристика ω(M)
+    {
+      const motor = motorPts.map(p => [p.M, p.w]);
+      const loadLine = [];
+      const wMaxLine = Math.max(...motorPts.map(p => p.w)) * 1.01;
+      for (let i = 0; i <= 80; i++) {
+        const w = wMaxLine * i / 80;
+        loadLine.push([loadM(w), w]);
+      }
+      const markers = [];
+      if (op) markers.push({ x: op.M, y: op.w, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+      markers.push({ x: crit.M, y: crit.w, color: C.red, shape: 'diamond', text: 'Mmax', label: 'Критическая точка', tip: () => critTip });
+      markers.push({ x: start.M, y: 0, color: C.violet, shape: 'square', label: 'Пуск (s = 1)', tip: () => startTip });
+      res.mx = {
+        series: [
+          { name: 'M(ω) — момент двигателя', color: C.red, width: 2.4, points: motor, snap: true, tip: (x, y) => 'M = ' + fmt(x, 2) + ' Н·м, ω = ' + fmt(y, 1) + ' рад/с (n = ' + fmt(y * 30 / Math.PI, 0) + ' об/мин)' },
+          { name: 'Mс(ω) — нагрузка', color: C.teal, width: 1.8, dash: [6, 4], points: loadLine, snap: false, tip: (x, y) => 'Mс = ' + fmt(x, 2) + ' Н·м, ω = ' + fmt(y, 1) + ' рад/с' }
+        ],
+        markers
+      };
+    }
+
+    // 2. Электромеханическая характеристика ω(I₁)
+    {
+      const pts = motorPts.map(p => [p.I1, p.w]);
+      const markers = [];
+      if (op) markers.push({ x: op.I1, y: op.w, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+      markers.push({ x: crit.I1, y: crit.w, color: C.red, shape: 'diamond', text: 'sкр', label: 'Критическая точка', tip: () => critTip });
+      markers.push({ x: start.I1, y: 0, color: C.violet, shape: 'square', label: 'Пуск (s = 1)', tip: () => startTip });
+      res.emx = {
+        series: [{ name: 'ω(I₁)', color: C.blue, width: 2.4, points: pts, snap: true, tip: (x, y) => 'I₁ = ' + fmt(x, 2) + ' А, ω = ' + fmt(y, 1) + ' рад/с (n = ' + fmt(y * 30 / Math.PI, 0) + ' об/мин)' }],
+        markers
+      };
+    }
+
+    // 3. Момент от скольжения M(s)
+    {
+      const pts = sPts.map(p => [Math.max(p.s, 0), p.M]);
+      const markers = [];
+      if (op) markers.push({ x: op.s, y: op.M, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+      markers.push({ x: crit.s, y: crit.M, color: C.red, shape: 'diamond', text: 'sкр', label: 'Критическая точка', tip: () => critTip });
+      const vlines = [];
+      if (op) vlines.push({ x: op.s, color: C.dark, text: 's раб.' });
+      res.ms = {
+        series: [{ name: 'M(s)', color: C.red, width: 2.4, points: pts, snap: true, tip: (x, y) => 's = ' + fmt(x, 3) + ', M = ' + fmt(y, 2) + ' Н·м' }],
+        markers, vlines
+      };
+    }
+
+    // 4. Скольжение от момента s(M) — устойчивая ветвь
+    {
+      const stable = [];
+      const NST = 170;
+      for (let i = 0; i <= NST; i++) {
+        const s = crit.s * i / NST;
+        const p = calcPoint(st, s);
+        stable.push([p.M, p.s * 100]);
+      }
+      const markers = [];
+      if (op) markers.push({ x: op.M, y: op.s * 100, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+      markers.push({ x: crit.M, y: crit.s * 100, color: C.red, shape: 'diamond', text: 'sкр', label: 'Критическая точка', tip: () => critTip });
+      res.sm = {
+        series: [{ name: 's(M)', color: C.orange, width: 2.4, points: stable, snap: true, tip: (x, y) => 'M = ' + fmt(x, 2) + ' Н·м, s = ' + fmt(y, 2) + ' %' }],
+        markers
+      };
+    }
+
+    // 5. Токи от скольжения I(s)
+    {
+      const i1 = sPts.map(p => [Math.max(p.s, 0), p.I1]);
+      const i2 = sPts.map(p => [Math.max(p.s, 0), p.I2]);
+      const markers = [];
+      if (op) {
+        markers.push({ x: op.s, y: op.I1, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+        markers.push({ x: op.s, y: op.I2, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+      }
+      const vlines = [];
+      if (op) vlines.push({ x: op.s, color: C.dark, text: 's раб.' });
+      res.is = {
+        series: [
+          { name: 'I₁(s) — ток статора', color: C.blue, width: 2.4, points: i1, snap: true, tip: (x, y) => 's = ' + fmt(x, 3) + ', I₁ = ' + fmt(y, 2) + ' А' },
+          { name: 'I₂′(s) — приведённый ток ротора', color: C.orange, width: 2.2, points: i2, snap: true, tip: (x, y) => 's = ' + fmt(x, 3) + ', I₂′ = ' + fmt(y, 2) + ' А' }
+        ],
+        markers, vlines
+      };
+    }
+
+    // 6. КПД и cos φ
+    {
+      const eta = sPts.map(p => [Math.max(p.s, 0), Math.max(0, p.eta * 100)]);
+      const cos = sPts.map(p => [Math.max(p.s, 0), p.cosfi * 100]);
+      const markers = [];
+      if (op) {
+        markers.push({ x: op.s, y: Math.max(0, op.eta * 100), color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+        markers.push({ x: op.s, y: op.cosfi * 100, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
+      }
+      const vlines = [];
+      if (op) vlines.push({ x: op.s, color: C.dark, text: 's раб.' });
+      res.eta = {
+        series: [
+          { name: 'η(s), %', color: C.green, width: 2.4, points: eta, snap: true, tip: (x, y) => 's = ' + fmt(x, 3) + ', η = ' + fmt(y, 1) + ' %' },
+          { name: 'cos φ(s) · 100, %', color: C.violet, width: 2.2, points: cos, snap: true, tip: (x, y) => 's = ' + fmt(x, 3) + ', cos φ = ' + fmt(y / 100, 3) }
+        ],
+        markers, vlines
+      };
+    }
+
+    // 7. Мощности от скольжения P(s)
+    {
+      const p1 = sPts.map(p => [Math.max(p.s, 0), p.P1 / 1000]);
+      const pem = sPts.map(p => [Math.max(p.s, 0), p.Pag / 1000]);
+      const p2 = sPts.map(p => [Math.max(p.s, 0), p.P2 / 1000]);
+      const loss = sPts.map(p => [Math.max(p.s, 0), (p.P1 - p.P2) / 1000]);
+      const vlines = [];
+      if (op) vlines.push({ x: op.s, color: C.dark, text: 's раб.' });
+      res.powers = {
+        series: [
+          { name: 'P₁ — потребляемая', color: C.blue, width: 2.4, points: p1, snap: false, tip: (x, y) => 's = ' + fmt(x, 3) + ', P₁ = ' + fmt(y, 3) + ' кВт' },
+          { name: 'Pэм — через зазор', color: C.orange, width: 2.2, points: pem, snap: false, tip: (x, y) => 's = ' + fmt(x, 3) + ', Pэм = ' + fmt(y, 3) + ' кВт' },
+          { name: 'P₂ — механическая', color: C.green, width: 2.4, points: p2, snap: false, tip: (x, y) => 's = ' + fmt(x, 3) + ', P₂ = ' + fmt(y, 3) + ' кВт' },
+          { name: 'ΔP∑ — потери', color: C.red, width: 2.2, points: loss, snap: false, tip: (x, y) => 's = ' + fmt(x, 3) + ', ΔP∑ = ' + fmt(y, 3) + ' кВт' }
+        ],
+        markers: [], vlines
+      };
+    }
+
+    return res;
+  }
+
+  // ---------- описание графиков ----------
+  const CHART_DEFS = [
+    {
+      id: 'mx', title: 'Механическая характеристика ω(M)', sub: 'Частота вращения от электромагнитного момента; пунктирная линия — нагрузка Mс(ω)',
+      xLabel: 'Момент M, Н·м', yLabel: 'ω, рад/с', xZero: false, yZero: true, xMinZero: false, xFixed: null, yFixed: null, ref: true,
+      legend: [
+        { label: 'M(ω) — двигатель', type: 'line', color: C.red }, { label: 'Mс(ω) — нагрузка', type: 'dash', color: C.teal },
+        { label: 'Рабочая точка', type: 'dot', color: C.dark }, { label: 'Mmax (sкр)', type: 'diamond', color: C.red },
+        { label: 'Пуск (s = 1)', type: 'square', color: C.violet }, { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+      ]
+    },
+    {
+      id: 'emx', title: 'Электромеханическая характеристика ω(I₁)', sub: 'Частота вращения от тока статора; отмечены рабочая и критическая точки',
+      xLabel: 'Ток статора I₁, А', yLabel: 'ω, рад/с', xZero: true, yZero: true, xFixed: null, yFixed: null, ref: true,
+      legend: [
+        { label: 'I₁(ω) — статор', type: 'line', color: C.blue }, { label: 'Рабочая точка', type: 'dot', color: C.dark },
+        { label: 'sкр', type: 'diamond', color: C.red }, { label: 'Пуск (s = 1)', type: 'square', color: C.violet },
+        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+      ]
+    },
+    {
+      id: 'ms', title: 'Момент от скольжения M(s)', sub: 'Полная характеристика в двигательном режиме: 0 ≤ s ≤ 1',
+      xLabel: 'Скольжение s', yLabel: 'Момент M, Н·м', xZero: true, yZero: true, xFixed: [0, 1], yFixed: null, ref: true,
+      legend: [
+        { label: 'M(s)', type: 'line', color: C.red }, { label: 'Рабочая точка', type: 'dot', color: C.dark },
+        { label: 'sкр', type: 'diamond', color: C.red }, { label: 's раб.', type: 'vline', color: C.dark },
+        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+      ]
+    },
+    {
+      id: 'sm', title: 'Скольжение от момента s(M)', sub: 'Устойчивая ветвь 0 ≤ s ≤ sкр; по вертикали скольжение в процентах',
+      xLabel: 'Момент M, Н·м', yLabel: 'Скольжение s, %', xZero: true, yZero: true, xFixed: null, yFixed: null, ref: true,
+      legend: [
+        { label: 's(M)', type: 'line', color: C.orange }, { label: 'Рабочая точка', type: 'dot', color: C.dark },
+        { label: 'sкр', type: 'diamond', color: C.red }, { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+      ]
+    },
+    {
+      id: 'is', title: 'Токи от скольжения I(s)', sub: 'Ток статора I₁ и приведённый ток ротора I₂′ в зависимости от скольжения',
+      xLabel: 'Скольжение s', yLabel: 'Ток, А', xZero: true, yZero: true, xFixed: [0, 1], yFixed: null, ref: true,
+      legend: [
+        { label: 'I₁(s) — статор', type: 'line', color: C.blue }, { label: 'I₂′(s) — ротор', type: 'line', color: C.orange },
+        { label: 'Рабочая точка', type: 'dot', color: C.dark }, { label: 's раб.', type: 'vline', color: C.dark },
+        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+      ]
+    },
+    {
+      id: 'eta', title: 'КПД и коэффициент мощности', sub: 'η(s) и cos φ(s) в двигательном режиме; значения по вертикали в процентах',
+      xLabel: 'Скольжение s', yLabel: 'КПД, cos φ · 100, %', xZero: true, yZero: true, xFixed: [0, 1], yFixed: [0, 100], ref: true,
+      legend: [
+        { label: 'η(s)', type: 'line', color: C.green }, { label: 'cos φ(s) · 100', type: 'line', color: C.violet },
+        { label: 'Рабочая точка', type: 'dot', color: C.dark }, { label: 's раб.', type: 'vline', color: C.dark },
+        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+      ]
+    },
+    {
+      id: 'powers', title: 'Мощности от скольжения P(s)', sub: 'P₁ — потребляемая, Pэм — электромагнитная (через зазор), P₂ — механическая, ΔP∑ — суммарные потери',
+      xLabel: 'Скольжение s', yLabel: 'Мощность, кВт', xZero: true, yZero: true, xFixed: [0, 1], yFixed: null, ref: false,
+      legend: [
+        { label: 'P₁ — потребляемая', type: 'line', color: C.blue }, { label: 'Pэм — через зазор', type: 'line', color: C.orange },
+        { label: 'P₂ — механическая', type: 'line', color: C.green }, { label: 'ΔP∑ — потери', type: 'line', color: C.red },
+        { label: 's раб.', type: 'vline', color: C.dark }
+      ]
+    }
+  ];
+
+  // ---------- отрисовка ----------
+  const charts = [];
+  let currentData = null;
+  const tooltipEl = $('tooltip');
+
+  function niceScale(min, max, target) {
+    target = target || 6;
+    if (!isFinite(min) || !isFinite(max)) { min = 0; max = 1; }
+    if (min === max) { if (min === 0) { max = 1; } else { const d = Math.abs(min) * 0.1 + 1e-9; min -= d; max += d; } }
+    const span = max - min;
+    const rawStep = span / target;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / mag;
+    let step;
+    if (norm <= 1) step = 1; else if (norm <= 2) step = 2; else if (norm <= 2.5) step = 2.5; else if (norm <= 5) step = 5; else step = 10;
+    step *= mag;
+    const nmin = Math.floor(min / step) * step;
+    const nmax = Math.ceil(max / step) * step;
+    const ticks = [];
+    for (let v = nmin, guard = 0; v <= nmax + step * 1e-6 && guard < 100; v += step, guard++) ticks.push(+v.toFixed(10));
+    return { min: nmin, max: nmax, step, ticks };
+  }
+
+  function tickFmt(step) {
+    const d = step >= 1 ? 0 : step >= 0.1 ? 1 : step >= 0.01 ? 2 : 3;
+    return v => fmt(v, d);
+  }
+
+  function buildLegend(container, def) {
+    container.innerHTML = def.legend.map(item => {
+      let sw = '';
+      if (item.type === 'dot' || item.type === 'square' || item.type === 'diamond') sw = '<span class="sw ' + item.type + '" style="background:' + item.color + '"></span>';
+      else if (item.type === 'vline') sw = '<span class="sw vline" style="border-left-color:' + item.color + '"></span>';
+      else sw = '<span class="sw ' + item.type + '" style="border-top-color:' + item.color + '"></span>';
+      return '<span class="lg">' + sw + '<span>' + item.label + '</span></span>';
+    }).join('');
+  }
+
+  function collectPoints(ch, def) {
+    const d = ch.data;
+    const xs = [], ys = [];
+    const add = (x, y) => { if (Number.isFinite(x) && Number.isFinite(y)) { xs.push(x); ys.push(y); } };
+    (d.series || []).forEach(s => s.points.forEach(p => add(p[0], p[1])));
+    (d.markers || []).forEach(m => add(m.x, m.y));
+    if (def.ref && reference && reference.byChart && reference.byChart[ch.id]) {
+      reference.byChart[ch.id].forEach(s => s.points.forEach(p => add(p[0], p[1])));
+    }
+    return { xs, ys };
+  }
+
+  function drawChart(ch) {
+    const def = ch.def, data = ch.data;
+    if (!data) return;
+    const canvas = ch.canvas, ctx = ch.ctx;
+    const rect = canvas.getBoundingClientRect();
+    const W = Math.max(260, Math.round(rect.width || 520));
+    const H = Math.max(200, Math.round(rect.height || 292));
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const m = { l: 62, r: 16, t: 14, b: 42 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+
+    const { xs, ys } = collectPoints(ch, def);
+    let xmin = Math.min.apply(null, xs), xmax = Math.max.apply(null, xs);
+    let ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+
+    if (def.xFixed) { xmin = def.xFixed[0]; xmax = def.xFixed[1]; }
+    else {
+      if (def.xZero || def.xMinZero) xmin = Math.min(0, xmin);
+      if (def.xZero) xmax = Math.max(0, xmax);
+      const pad = (xmax - xmin) * 0.05 || 0.1; xmin -= pad; xmax += pad;
+      if (def.xZero || def.xMinZero) xmin = Math.max(0, xmin);
+    }
+    if (def.yFixed) { ymin = def.yFixed[0]; ymax = def.yFixed[1]; }
+    else {
+      if (def.yZero) { ymin = Math.min(0, ymin); ymax = Math.max(0, ymax); }
+      const pad = (ymax - ymin) * 0.07 || 0.1; ymin -= pad; ymax += pad;
+      if (def.yZero) ymin = Math.max(0, ymin);
+    }
+    const sx = niceScale(xmin, xmax, 6), sy = niceScale(ymin, ymax, 5);
+    const X = v => m.l + (v - sx.min) / (sx.max - sx.min) * pw;
+    const Y = v => m.t + ph - (v - sy.min) / (sy.max - sy.min) * ph;
+
+    // фон области графика
+    ctx.fillStyle = '#F4F0E9';
+    ctx.fillRect(m.l, m.t, pw, ph);
+
+    // сетка
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(29, 42, 56, .085)';
+    ctx.beginPath();
+    sx.ticks.forEach(v => { const x = Math.round(X(v)) + 0.5; ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); });
+    sy.ticks.forEach(v => { const y = Math.round(Y(v)) + 0.5; ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); });
+    ctx.stroke();
+
+    // подписи осей
+    ctx.fillStyle = '#5d6b7c';
+    ctx.font = '11px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    const fx = tickFmt(sx.step), fy = tickFmt(sy.step);
+    sx.ticks.forEach(v => { if (v >= sx.min - 1e-9 && v <= sx.max + 1e-9) ctx.fillText(fx(v), X(v), m.t + ph + 7); });
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    sy.ticks.forEach(v => { if (v >= sy.min - 1e-9 && v <= sy.max + 1e-9) ctx.fillText(fy(v), m.l - 8, Y(v)); });
+
+    // названия осей
+    ctx.fillStyle = '#41546a';
+    ctx.font = '600 11.5px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(def.xLabel, m.l + pw / 2, H - 5);
+    ctx.save();
+    ctx.translate(14, m.t + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textBaseline = 'top';
+    ctx.fillText(def.yLabel, 0, 0);
+    ctx.restore();
+
+    //рамка области
+    ctx.strokeStyle = 'rgba(29, 42, 56, .28)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw - 1, ph - 1);
+
+    const clipPath = () => { ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, pw, ph); ctx.clip(); };
+    const unclip = () => ctx.restore();
+
+    // вертикальные отметки s
+    (data.vlines || []).forEach(vl => {
+      if (!Number.isFinite(vl.x) || vl.x < sx.min || vl.x > sx.max) return;
+      clipPath();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = vl.color || '#1D2A38';
+      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(X(vl.x), m.t);
+      ctx.lineTo(X(vl.x), m.t + ph);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = vl.color || '#1D2A38';
+      ctx.font = '600 10.5px "Segoe UI", sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      const tx = Math.min(X(vl.x) + 4, m.l + pw - 44);
+      ctx.fillText(vl.text || '', tx, m.t + 4);
+      unclip();
+      ctx.globalAlpha = 1;
+    });
+
+    // линии серий (эталон — первым, под текущими)
+    const drawSeries = (series, isRef, rdata) => {
+      series.forEach((s, idx) => {
+        const pts = s.points;
+        if (!pts || pts.length < 2) return;
+        clipPath();
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < pts.length; i++) {
+          const x = X(pts[i][0]), y = Y(pts[i][1]);
+          if (!isFinite(x) || !isFinite(y)) continue;
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        }
+        if (isRef) {
+          ctx.strokeStyle = C.gray;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 4]);
+        } else {
+          ctx.strokeStyle = s.color || '#333';
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = s.width || 2.2;
+          ctx.setLineDash(s.dash || []);
+        }
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        unclip();
+      });
+    };
+    if (def.ref && reference && reference.byChart && reference.byChart[ch.id]) drawSeries(reference.byChart[ch.id], true);
+    drawSeries(data.series || [], false);
+
+    // маркеры
+    const drawMarker = (mk, isRef) => {
+      const x = X(mk.x), y = Y(mk.y);
+      if (!isFinite(x) || !isFinite(y)) return;
+      const size = 5.6;
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = mk.color || C.dark;
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      if (mk.shape === 'diamond') {
+        ctx.moveTo(x, y - size - 1); ctx.lineTo(x + size + 1, y); ctx.lineTo(x, y + size + 1); ctx.lineTo(x - size - 1, y);
+        ctx.closePath();
+      } else if (mk.shape === 'square') {
+        ctx.rect(x - size, y - size, size * 2, size * 2);
+      } else {
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+      }
+      ctx.fill(); ctx.stroke();
+      if (mk.text) {
+        ctx.font = '600 10.5px "Segoe UI", sans-serif';
+        ctx.fillStyle = mk.color || C.dark;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+        let tx = x + 8; if (tx > m.l + pw - 46) tx = x - 8 - ctx.measureText(mk.text).width;
+        let ty = y - 8; if (ty < m.t + 14) ty = y + 18;
+        ctx.fillText(mk.text, tx, ty);
+      }
+      ctx.restore();
+    };
+    (data.markers || []).forEach(mk => drawMarker(mk));
+
+    // hover-цели
+    const hov = [];
+    (data.series || []).forEach(s => {
+      if (!s.hoverable) return;
+      for (let i = 0; i < s.points.length; i++) {
+        const p = s.points[i];
+        const x = X(p[0]), y = Y(p[1]);
+        if (!isFinite(x) || !isFinite(y)) continue;
+        if (x < m.l - 2 || x > m.l + pw + 2 || y < m.t - 2 || y > m.t + ph + 2) continue;
+        const html = '<b>' + s.name + '</b><br><span class="tt-val">' + (s.tip ? s.tip(p[0], p[1]) : fmt(p[0], 2) + '; ' + fmt(p[1], 2)) + '</span>';
+        hov.push({ px: x, py: y, html });
+      }
+    });
+    (data.markers || []).forEach(mk => {
+      const x = X(mk.x), y = Y(mk.y);
+      if (!isFinite(x) || !isFinite(y)) return;
+      const html = '<b>' + mk.label + '</b><br><span class="tt-val">' + (mk.tip ? mk.tip() : fmt(mk.x, 2) + '; ' + fmt(mk.y, 2)) + '</span>';
+      hov.push({ px: x, py: y, html, marker: true });
+    });
+    ch.hoverables = hov;
+    ch.plot = { m, pw, ph };
+  }
+
+  function makeCharts() {
+    const box = $('charts');
+    box.innerHTML = '';
+    CHART_DEFS.forEach(def => {
+      const card = document.createElement('article');
+      card.className = 'chart-card';
+      card.innerHTML =
+        '<h3>' + def.title + '</h3>' +
+        '<p class="sub">' + def.sub + '</p>' +
+        '<div class="legend"></div>' +
+        '<div class="canvas-wrap"><canvas aria-label="' + def.title + '"></canvas></div>';
+      box.appendChild(card);
+      buildLegend(card.querySelector('.legend'), def);
+      const canvas = card.querySelector('canvas');
+      const ch = { id: def.id, def, canvas, ctx: canvas.getContext('2d'), data: null, hoverables: [] };
+      let hoverRaf = null;
+      const hideTip = () => { tooltipEl.classList.remove('show'); };
+      canvas.addEventListener('pointermove', e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let best = null, bd = 19 * 19;
+        const hv = ch.hoverables || [];
+        for (let i = 0; i < hv.length; i++) {
+          const dx = hv[i].px - mx, dy = hv[i].py - my;
+          const d = dx * dx + dy * dy;
+          if (d < bd) { bd = d; best = hv[i]; }
+        }
+        if (!best) { hideTip(); return; }
+        tooltipEl.innerHTML = best.html;
+        tooltipEl.classList.add('show');
+        const tw = tooltipEl.offsetWidth || 260, th = tooltipEl.offsetHeight || 60;
+        let lx = e.clientX + 14, ly = e.clientY + 14;
+        if (lx + tw > window.innerWidth - 8) lx = e.clientX - tw - 14;
+        if (ly + th > window.innerHeight - 8) ly = e.clientY - th - 14;
+        tooltipEl.style.left = Math.max(6, lx) + 'px';
+        tooltipEl.style.top = Math.max(6, ly) + 'px';
+      });
+      canvas.addEventListener('pointerleave', hideTip);
+      canvas.addEventListener('pointerdown', e => e.preventDefault());
+      charts.push(ch);
+    });
+  }
+
+  // ---------- сводка ----------
+  function kpi(label, value, unit) {
+    return '<div class="kpi"><div class="k">' + label + '</div><div class="v">' + value + (unit ? '<small>' + unit + '</small>' : '') + '</div></div>';
+  }
+
+  function updateSummary(comp) {
+    const st = state;
+    const { op, crit, start, noLoad, U1, Uph, w0 } = comp;
+    const warn = $('warn');
+    if (!op) {
+      warn.className = 'warn show';
+      warn.innerHTML = '<b>Рабочей точки нет:</b> момент нагрузки ' + fmt(st.Mc, 1) + ' Н·м превышает максимальный момент Mmax = ' + fmt(crit.M, 1) + ' Н·м — двигатель опрокинется. Уменьшите Mс, напряжение или измените параметры двигателя.';
+    } else {
+      warn.className = 'warn';
+    }
+
+    const k = [];
+    if (op) {
+      const n = op.w * 30 / Math.PI;
+      k.push(kpi('Скольжение s', fmt(op.s * 100, op.s < 0.01 ? 3 : 2), '%'));
+      k.push(kpi('Скорость n', fmt(n, 0), 'об/мин'));
+      k.push(kpi('Скорость ω', fmt(op.w, 1), 'рад/с'));
+      k.push(kpi('Момент M', fmt(op.M, 2), 'Н·м'));
+      k.push(kpi('Ток статора I₁', fmt(op.I1, 2), 'А'));
+      k.push(kpi('Ток ротора I₂′', fmt(op.I2, 2), 'А'));
+      k.push(kpi('cos φ', fmt(op.cosfi, 3), ''));
+      k.push(kpi('КПД η', fmt(Math.max(0, op.eta * 100), 1), '%'));
+      k.push(kpi('Мощность P₁', fmt(op.P1 / 1000, 3), 'кВт'));
+      k.push(kpi('Мощность P₂', fmt(op.P2 / 1000, 3), 'кВт'));
+      k.push(kpi('Pэм', fmt(op.Pag / 1000, 3), 'кВт'));
+      k.push(kpi('ΔPэл1', fmt(op.Pcu1 / 1000, 3), 'кВт'));
+      k.push(kpi('ΔPст', fmt(op.Pcore / 1000, 3), 'кВт'));
+      k.push(kpi('ΔPэл2', fmt(op.Pcu2 / 1000, 3), 'кВт'));
+    } else {
+      ['Скольжение s', 'Скорость n', 'Скорость ω', 'Момент M', 'Ток статора I₁', 'Ток ротора I₂′', 'cos φ', 'КПД η', 'Мощность P₁', 'Мощность P₂', 'Pэм', 'ΔPэл1', 'ΔPст', 'ΔPэл2']
+        .forEach(nm => k.push(kpi(nm, '—', '')));
+    }
+    $('kpis').innerHTML = k.join('');
+
+    $('limits').innerHTML =
+      '<span>U₁ = <b>' + fmt(U1, 0) + ' В</b> (Uф = ' + fmt(Uph, 0) + ' В)</span>' +
+      '<span class="sep">·</span><span>f₁ = <b>' + fmt(st.f, st.f % 1 ? 1 : 0) + ' Гц</b></span>' +
+      '<span class="sep">·</span><span>n₀ = <b>' + fmt(w0 * 30 / Math.PI, 0) + ' об/мин</b></span>' +
+      '<span class="sep">·</span><span>Mmax = <b>' + fmt(crit.M, 2) + ' Н·м</b></span>' +
+      '<span class="sep">·</span><span>sкр = <b>' + fmt(crit.s * 100, 1) + ' %</b></span>' +
+      '<span class="sep">·</span><span>Mпуск = <b>' + fmt(start.M, 2) + ' Н·м</b></span>' +
+      '<span class="sep">·</span><span>Iпуск = <b>' + fmt(start.I1, 2) + ' А</b></span>' +
+      '<span class="sep">·</span><span>Iхх = <b>' + fmt(noLoad.I1, 2) + ' А</b></span>';
+
+    // энергетическая диаграмма
+    const ebar = $('ebar'), eleg = $('elegend'), ef = $('efoot'), es = $('energy-sub');
+    if (!op) {
+      ebar.innerHTML = '<div style="width:100%;background:#cfc7bd;color:#4a5a6e">Нет рабочей точки</div>';
+      eleg.innerHTML = '';
+      ef.textContent = 'Уменьшите момент нагрузки, чтобы появилась рабочая точка.';
+      es.textContent = 'Соотношение полезной мощности и потерь при текущей нагрузке.';
+    } else {
+      const P1 = op.P1;
+      const parts = [
+        { key: 'P2', label: 'P₂ — полезная механическая', val: Math.max(0, op.P2), color: C.green },
+        { key: 'Pcu1', label: 'ΔPэл1 — медь статора', val: op.Pcu1, color: C.red },
+        { key: 'Pcore', label: 'ΔPст — потери в стали', val: op.Pcore, color: C.ochre },
+        { key: 'Pcu2', label: 'ΔPэл2 — медь ротора', val: op.Pcu2, color: C.pink }
+      ];
+      ebar.innerHTML = parts.map(p => {
+        const w = Math.max(0, p.val / P1 * 100);
+        return '<div title="' + p.label + '" style="width:' + w.toFixed(3) + '%;background:' + p.color + '">' + (w > 8 ? fmt(w, 1) + '%' : '') + '</div>';
+      }).join('');
+      eleg.innerHTML = parts.map(p => {
+        const pct = p.val / P1 * 100;
+        return '<span class="el"><i style="background:' + p.color + '"></i>' + p.label + ': <b>' + fmt(p.val / 1000, 3) + ' кВт</b> (' + fmt(pct, 1) + '%)</span>';
+      }).join('');
+      ef.innerHTML = 'Σ потерь = <b>' + fmt((P1 - Math.max(0, op.P2)) / 1000, 3) + ' кВт</b> · КПД η = <b>' + fmt(Math.max(0, op.eta * 100), 1) + '%</b> · P₁ = P₂ + ΔPэл1 + ΔPст + ΔPэл2. Механические и добавочные потери в модели не учитываются.';
+      es.textContent = 'Рабочая точка: Mс = ' + fmt(st.Mc, 1) + ' Н·м, s = ' + fmt(op.s * 100, 2) + ' %, P₁ = ' + fmt(P1 / 1000, 3) + ' кВт.';
+    }
+  }
+
+  // ---------- обновление ----------
+  function updateAll() {
+    const comp = derive(state);
+    const data = buildChartData(comp);
+    currentData = data;
+    updateSummary(comp);
+    charts.forEach(ch => {
+      ch.data = data[ch.id];
+      (ch.data.series || []).forEach(s => { s.hoverable = true; });
+      drawChart(ch);
+    });
+  }
+
+  let rafId = null;
+  function schedule() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => { rafId = null; updateAll(); });
+  }
+
+  // ---------- элементы управления ----------
+  const inputs = {
+    f: $('in-f'), mode: $('in-mode'), Upct: $('in-Upct'), p: $('in-p'),
+    r1: $('in-r1'), r2: $('in-r2'), x1: $('in-x1'), x2: $('in-x2'), xm: $('in-xm'), rm: $('in-rm'),
+    loadType: $('in-loadType'), Mc: $('in-Mc')
+  };
+
+  function stateSummary(st) {
+    st = st || state;
+    const U = Uline(st);
+    return 'f₁ ' + fmt(st.f, st.f % 1 ? 1 : 0) + ' Гц, U₁ ' + fmt(U, 0) + ' В, p ' + st.p +
+      ', R₁ ' + fmt(st.r1, 2) + ' Ом, R₂′ ' + fmt(st.r2, 2) + ' Ом, X₁ ' + fmt(st.x1, 1) + ' Ом, X₂′ ' + fmt(st.x2, 1) + ' Ом, Xм ' + fmt(st.xm, 0) + ' Ом, Rм ' + fmt(st.rm, 0) + ' Ом';
+  }
+
+  // снимок кривых для заданного состояния параметров (для пунктирного «эталона»)
+  function makeSnapshot(st) {
+    const saved = state;
+    try {
+      state = Object.assign({}, st);
+      const comp = derive(state);
+      const data = buildChartData(comp);
+      const byChart = {};
+      CHART_DEFS.forEach(def => {
+        const d = data[def.id];
+        if (!d) return;
+        const list = (d.series || []).filter(s => s.snap).map(s => ({ name: s.name, points: s.points.map(p => [p[0], p[1]]) }));
+        if (list.length) byChart[def.id] = list;
+      });
+      return { byChart, meta: stateSummary(state) };
+    } finally {
+      state = saved;
+    }
+  }
+
+  function renderReadouts() {
+    const U1 = Uline(state);
+    const w0 = 2 * Math.PI * state.f / state.p;
+    $('out-f').textContent = fmt(state.f, state.f % 1 ? 1 : 0);
+    $('out-Upct').textContent = state.mode === 'uf' ? 'авто' : state.Upct + '% = ' + fmt(U1, 0) + ' В';
+    $('out-r1').textContent = fmt(state.r1, 2);
+    $('out-r2').textContent = fmt(state.r2, 2);
+    $('out-x1').textContent = fmt(state.x1, 1);
+    $('out-x2').textContent = fmt(state.x2, 1);
+    $('out-xm').textContent = fmt(state.xm, 0);
+    $('out-rm').textContent = fmt(state.rm, 0);
+    $('out-Mc').textContent = fmt(state.Mc, 1);
+    $('ro-U').textContent = fmt(U1, 0) + ' В';
+    $('ro-Uph').textContent = fmt(U1 / Math.sqrt(3), 0) + ' В';
+    $('ro-n0').textContent = fmt(w0 * 30 / Math.PI, 0);
+    const rowU = $('row-Upct');
+    rowU.classList.toggle('disabled', state.mode === 'uf');
+    inputs.Upct.disabled = state.mode === 'uf';
+    if (state.mode === 'uf') {
+      inputs.Upct.value = Math.max(10, Math.min(110, Math.round(U1 / U_NOM * 100)));
+    } else {
+      inputs.Upct.value = state.Upct;
+    }
+    $('load-hint').textContent = state.loadType === 'const'
+      ? 'Постоянный момент: Mс = ' + fmt(state.Mc, 1) + ' Н·м на всём диапазоне скорости (включая пуск).'
+      : 'Вентиляторная нагрузка: Mс(ω) = ' + fmt(state.Mc, 1) + '·(ω/ω₀)² Н·м.';
+  }
+
+  function syncInputsToState() {
+    inputs.f.value = state.f;
+    inputs.mode.value = state.mode;
+    inputs.Upct.value = state.Upct;
+    inputs.p.value = String(state.p);
+    inputs.r1.value = state.r1;
+    inputs.r2.value = state.r2;
+    inputs.x1.value = state.x1;
+    inputs.x2.value = state.x2;
+    inputs.xm.value = state.xm;
+    inputs.rm.value = state.rm;
+    inputs.loadType.value = state.loadType;
+    inputs.Mc.value = state.Mc;
+  }
+
+  function onControlInput() {
+    state.f = parseFloat(inputs.f.value);
+    state.mode = inputs.mode.value;
+    if (state.mode === 'manual') state.Upct = parseFloat(inputs.Upct.value);
+    state.p = parseInt(inputs.p.value, 10);
+    state.r1 = parseFloat(inputs.r1.value);
+    state.r2 = parseFloat(inputs.r2.value);
+    state.x1 = parseFloat(inputs.x1.value);
+    state.x2 = parseFloat(inputs.x2.value);
+    state.xm = parseFloat(inputs.xm.value);
+    state.rm = parseFloat(inputs.rm.value);
+    state.loadType = inputs.loadType.value;
+    state.Mc = parseFloat(inputs.Mc.value);
+    renderReadouts();
+    schedule();
+  }
+
+  Object.keys(inputs).forEach(key => {
+    const handler = () => {
+      // при переключении в ручной режим возвращаем слайдеру сохранённую ручную уставку
+      if (key === 'mode' && inputs.mode.value === 'manual') inputs.Upct.value = state.Upct;
+      onControlInput();
+    };
+    inputs[key].addEventListener('input', handler);
+    inputs[key].addEventListener('change', handler);
+  });
+
+  $('btn-reset').addEventListener('click', () => {
+    state = Object.assign({}, DEFAULTS);
+    reference = makeSnapshot(DEFAULTS);
+    reference.nominal = true;
+    updateRefInfo();
+    syncInputsToState();
+    renderReadouts();
+    schedule();
+  });
+
+  $('btn-snap').addEventListener('click', () => {
+    reference = makeSnapshot(state);
+    reference.nominal = false;
+    updateRefInfo();
+    charts.forEach(ch => drawChart(ch));
+  });
+
+  $('btn-nominal').addEventListener('click', () => {
+    reference = makeSnapshot(DEFAULTS);
+    reference.nominal = true;
+    updateRefInfo();
+    charts.forEach(ch => drawChart(ch));
+  });
+
+  $('btn-clear-ref').addEventListener('click', () => {
+    reference = null;
+    updateRefInfo();
+    charts.forEach(ch => drawChart(ch));
+  });
+
+  function updateRefInfo() {
+    const el = $('ref-info');
+    if (!reference) {
+      el.className = 'ref-info';
+      el.textContent = 'Пунктир скрыт. Нажмите «Вернуть номинал» или «Запомнить как эталон» — выбранные кривые снова появятся серым пунктиром.';
+    } else if (reference.nominal) {
+      el.className = 'ref-info active';
+      el.innerHTML = '<b>Пунктир — номинал</b> (50 Гц, 380 В, исходные параметры):<br>' + reference.meta + '.<br>Изменяйте параметры — номинал останется для сравнения.';
+    } else {
+      el.className = 'ref-info active';
+      el.innerHTML = '<b>Пунктир — ваш эталон</b>:<br>' + reference.meta + '.<br>Нажмите «Запомнить как эталон» ещё раз, чтобы заменить его текущими кривыми, или «Вернуть номинал».';
+    }
+  }
+
+  // ---------- запуск ----------
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => charts.forEach(ch => drawChart(ch)), 100);
+  });
+
+  makeCharts();
+  syncInputsToState();
+  renderReadouts();
+  reference = makeSnapshot(DEFAULTS);
+  reference.nominal = true;
+  updateRefInfo();
+  updateAll();
+})();
+</script>
+</body>
+</html>
