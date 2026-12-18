@@ -213,6 +213,11 @@
   }
   .limits b { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
   .limits .sep { color: var(--muted); opacity: .6; }
+  .current-note {
+    background: var(--soft-panel); border: 1px solid var(--line); border-radius: 13px;
+    padding: 8px 13px; font-size: 12.5px; line-height: 1.5; color: var(--soft);
+  }
+  .current-note b { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
 
   .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
   .chart-card {
@@ -448,6 +453,7 @@
       <p>Т-образная схема замещения на фазу: <code>Uф = U₁ / √3</code>, <code>ω₀ = 2π·f₁ / p</code>, <code>s = (ω₀ − ω) / ω₀</code>. Реактивности пересчитываются от 50 Гц: <code>X(f₁) = X·f₁/50</code>.</p>
       <p><code>M = 3·I₂′²·(R₂′/s) / ω₀</code>; <code>P₁ = 3·Uф·I₁·cos φ₁</code>; <code>Pэм = M·ω₀</code>; <code>ΔPэл2 = s·Pэм</code>; <code>P₂ = (1 − s)·Pэм</code>.</p>
       <p>Насыщение магнитной цепи не учитывается; механические и добавочные потери в модели не заданы, поэтому <code>P₂</code> — это полная механическая мощность <code>Pмех</code>, а <code>ΔP∑ = ΔPэл1 + ΔPст + ΔPэл2</code>.</p>
+      <p><b>Общий ток двигателя</b> (линейный): <code>Iл = P₁ / (√3 · U₁ · cos φ₁)</code>. В этой модели ток статора <code>I₁</code> — это и есть линейный ток; при соединении «треугольник» <code>Iф = Iл / √3</code>, при «звезде» <code>Iф = Iл</code>.</p>
     </div>
   </aside>
 
@@ -465,6 +471,7 @@
     <div class="warn" id="warn"></div>
     <section class="kpis" id="kpis" aria-live="polite"></section>
     <section class="limits" id="limits"></section>
+    <div class="current-note" id="current-note"></div>
     <section class="charts" id="charts"></section>
     <section class="energy">
       <h2>Энергетическая диаграмма в рабочей точке</h2>
@@ -1451,6 +1458,7 @@
       k.push(kpi('Момент M', fmt(op.M, 2), 'Н·м'));
       k.push(kpi('M / Mном', fmt(Mnom > 0 ? op.M / Mnom : 0, 2), ''));
       k.push(kpi('Ток статора I₁', fmt(op.I1, 2), 'А'));
+      k.push(kpi('Общий ток Iл', fmt(op.I1, 2), 'А'));
       k.push(kpi('Ток ротора I₂′', fmt(op.I2, 2), 'А'));
       k.push(kpi('cos φ', fmt(op.cosfi, 3), ''));
       k.push(kpi('КПД η', fmt(Math.max(0, op.eta * 100), 1), '%'));
@@ -1461,7 +1469,7 @@
       k.push(kpi('ΔPст', fmt(op.Pcore / 1000, 3), 'кВт'));
       k.push(kpi('ΔPэл2', fmt(op.Pcu2 / 1000, 3), 'кВт'));
     } else {
-      ['Скольжение s', 'Скорость n', 'Скорость ω', 'Момент M', 'M / Mном', 'Ток статора I₁', 'Ток ротора I₂′', 'cos φ', 'КПД η', 'Мощность P₁', 'Мощность P₂', 'Pэм', 'ΔPэл1', 'ΔPст', 'ΔPэл2']
+      ['Скольжение s', 'Скорость n', 'Скорость ω', 'Момент M', 'M / Mном', 'Ток статора I₁', 'Общий ток Iл', 'Ток ротора I₂′', 'cos φ', 'КПД η', 'Мощность P₁', 'Мощность P₂', 'Pэм', 'ΔPэл1', 'ΔPст', 'ΔPэл2']
         .forEach(nm => k.push(kpi(nm, '—', '')));
     }
     $('kpis').innerHTML = k.join('');
@@ -1476,6 +1484,17 @@
       '<span class="sep">·</span><span>Mпуск = <b>' + fmt(start.M, 2) + ' Н·м</b></span>' +
       '<span class="sep">·</span><span>Iпуск = <b>' + fmt(start.I1, 2) + ' А</b></span>' +
       '<span class="sep">·</span><span>Iхх = <b>' + fmt(noLoad.I1, 2) + ' А</b></span>';
+
+    const curEl = $('current-note');
+    if (curEl) {
+      if (op) {
+        curEl.innerHTML = '<b>Общий ток двигателя (линейный):</b> Iл = I₁ = P₁ / (√3·U₁·cos φ₁) = ' +
+          fmt(op.P1, 0) + ' / (1,732 · ' + fmt(U1, 0) + ' · ' + fmt(op.cosfi, 3) + ') = <b>' + fmt(op.I1, 2) + ' А</b>. ' +
+          'При соединении «треугольник» ток в фазной обмотке Iф = Iл/√3 = <b>' + fmt(op.I1 / Math.sqrt(3), 2) + ' А</b>; при «звезде» Iф = Iл.';
+      } else {
+        curEl.innerHTML = '<b>Общий ток двигателя (линейный):</b> Iл = P₁ / (√3·U₁·cos φ₁) — появится при наличии рабочей точки.';
+      }
+    }
 
     // энергетическая диаграмма
     const ebar = $('ebar'), eleg = $('elegend'), ef = $('efoot'), es = $('energy-sub');
