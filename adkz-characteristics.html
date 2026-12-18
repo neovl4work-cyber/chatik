@@ -260,6 +260,43 @@
     .canvas-wrap { height: 260px; }
     .kpi .v { font-size: 16px; }
   }
+  /* ---------- лабораторные опыты 3–13 ---------- */
+  .labs-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px 13px; box-shadow: var(--shadow); }
+  .labs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 10px; }
+  .labs-head h2 { margin: 0; font-size: 16px; color: var(--ink); }
+  .labs-hint { font-size: 12.5px; color: var(--muted); }
+  .lab-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .lab-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 6px; border-radius: 999px; background: var(--field); border: 1px solid var(--line); color: var(--ink); font: 600 12.5px "Segoe UI", sans-serif; cursor: pointer; transition: .12s ease; }
+  .lab-chip:hover { background: var(--field-hover); transform: translateY(-1px); }
+  .lab-chip .n { display: inline-flex; align-items: center; justify-content: center; min-width: 23px; height: 23px; padding: 0 5px; border-radius: 999px; background: var(--soft-panel); color: var(--accent); font: 700 12px ui-monospace, Consolas, monospace; }
+  .lab-chip.active { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+  .lab-chip.active .n { background: rgba(255,255,255,.22); color: var(--btn-ink); }
+  .lab-detail { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .lab-detail:empty { display: none; }
+  .lab-detail h3 { margin: 0 0 4px; font-size: 15px; color: var(--ink); line-height: 1.35; }
+  .lab-detail .goal { margin: 0 0 10px; font-size: 13px; color: var(--soft); }
+  .lab-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px 20px; align-items: start; }
+  .lab-detail h4 { margin: 0 0 5px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .lab-steps { margin: 0; padding-left: 18px; font-size: 13px; color: var(--soft); line-height: 1.5; }
+  .lab-steps li { margin-bottom: 4px; }
+  .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+  .lab-charts { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
+  .lab-charts b { color: var(--accent); font-weight: 600; }
+  .lab-note { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.45; }
+  .lab-demo { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .lab-demo:empty { display: none; }
+  .demo-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px; margin-bottom: 12px; }
+  .demo-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; }
+  .demo-charts.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .mini-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px 6px; min-width: 0; }
+  .mini-title { font-size: 12.5px; font-weight: 600; color: var(--soft); margin-bottom: 4px; }
+  .mini-canvas { height: 205px; position: relative; }
+  .mini-canvas canvas { display: block; width: 100%; height: 100%; border-radius: 8px; }
+  .demo-note { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .chart-card.chart-hidden { display: none; }
+  .chart-card.related { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), var(--shadow); }
+  .energy.related { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), var(--shadow); }
+  @media (max-width: 760px) { .lab-cols { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -267,7 +304,7 @@
   <div class="top-row">
     <div class="top-text">
       <h1>АДКЗ — интерактивные характеристики</h1>
-      <p>Виртуальный стенд: меняйте частоту и напряжение питания, число полюсов, сопротивления и реактивности схемы замещения, момент нагрузки — графики МХ, ЭМХ, скольжения, токов, КПД и мощностей перестраиваются сразу. Серым пунктиром по умолчанию показаны кривые при номинальных параметрах (f₁ = 50 Гц, U₁ = 380 В, исходная схема замещения); можно также запомнить как эталон любые текущие кривые.</p>
+      <p>Виртуальный стенд: меняйте частоту и напряжение питания, число полюсов, сопротивления и реактивности схемы замещения, момент нагрузки — графики МХ, ЭМХ, скольжения, токов, КПД и мощностей перестраиваются сразу. Серым пунктиром по умолчанию показаны кривые при номинальных параметрах (f₁ = 50 Гц, U₁ = 380 В, исходная схема замещения); можно также запомнить как эталон любые текущие кривые. В блоке «Лабораторные опыты 3–13» выберите работу — стенд настроится, а нужные графики и блоки подсветятся.</p>
     </div>
     <button class="theme-toggle" id="btn-theme" type="button" aria-label="Переключить тему">☀ Светлая тема</button>
   </div>
@@ -369,6 +406,16 @@
   </aside>
 
   <main>
+    <section class="labs-panel" id="labs-panel">
+      <div class="labs-head">
+        <h2>Лабораторные опыты 3–13</h2>
+        <span class="labs-hint">выберите опыт — стенд настроится, а нужные графики подсветятся</span>
+      </div>
+      <div class="lab-chips" id="lab-chips"></div>
+      <div class="lab-detail" id="lab-detail"></div>
+      <div class="lab-demo" id="lab-demo"></div>
+    </section>
+
     <div class="warn" id="warn"></div>
     <section class="kpis" id="kpis" aria-live="polite"></section>
     <section class="limits" id="limits"></section>
@@ -551,6 +598,34 @@
   }
   let C = readCanvasPalette();
 
+  // поиск устойчивой рабочей точки для произвольного состояния (без построения всех кривых)
+  function solveOperatingState(st) {
+    const syn = 2 * Math.PI * st.f / st.p;
+    const loadM = w => st.loadType === 'const' ? st.Mc : st.Mc * Math.pow(Math.max(0, w) / syn, 2);
+    if (st.Mc <= 1e-9) return { s: 0, p: calcPoint(st, 0) };
+    let prevS = 1e-9;
+    let prevDiff = calcPoint(st, 0).M - loadM(syn);
+    const steps = 420, sEnd = 0.9995;
+    for (let i = 1; i <= steps; i++) {
+      const s = sEnd * i / steps;
+      const p = calcPoint(st, s);
+      const diff = p.M - loadM(p.w);
+      if (prevDiff < 0 && diff >= 0) {
+        let a = prevS, b = s;
+        for (let k = 0; k < 40; k++) {
+          const m = (a + b) / 2;
+          const pm = calcPoint(st, m);
+          const fm = pm.M - loadM(pm.w);
+          if (fm < 0) a = m; else b = m;
+        }
+        const s0 = (a + b) / 2;
+        return { s: s0, p: calcPoint(st, s0) };
+      }
+      prevS = s; prevDiff = diff;
+    }
+    return null;
+  }
+
   function buildChartData(comp) {
     const st = state;
     const { w0, motorPts, sPts, crit, op, sOp, loadM, start } = comp;
@@ -688,6 +763,150 @@
       };
     }
 
+    // 8. Семейство МХ при разных f (U/f = const)
+    {
+      const fam = [
+        { f: 10, col: C.teal }, { f: 20, col: C.green }, { f: 30, col: C.ochre },
+        { f: 40, col: C.violet }, { f: 50, col: C.blue }
+      ];
+      const series = fam.map(item => {
+        const tst = Object.assign({}, st, { mode: 'uf', f: item.f });
+        const pts = [];
+        for (let i = 0; i <= 130; i++) {
+          const s = i / 130;
+          const p = calcPoint(tst, s);
+          pts.push([p.M, p.w]);
+        }
+        return {
+          name: 'f₁ = ' + item.f + ' Гц', color: item.col, width: 1.9, points: pts, snap: false,
+          tip: function (x, y) { return 'f₁ = ' + item.f + ' Гц: M = ' + fmt(x, 2) + ' Н·м, ω = ' + fmt(y, 1) + ' рад/с'; }
+        };
+      });
+      series.push({
+        name: 'текущий режим', color: C.red, width: 2.7,
+        points: motorPts.filter(p => p.s >= -1e-9).map(p => [p.M, p.w]), snap: false,
+        tip: function (x, y) { return 'текущий режим: M = ' + fmt(x, 2) + ' Н·м, ω = ' + fmt(y, 1) + ' рад/с'; }
+      });
+      const markers = [];
+      if (op) markers.push({ x: op.M, y: op.w, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: function () { return opTip; } });
+      res.family = { series: series, markers: markers };
+    }
+
+    // 9–11. Регулировочные и энергетические характеристики от f₁ (U/f = const)
+    {
+      const valid = [];
+      for (let ff = 5; ff <= 60.001; ff += 1.25) {
+        const tst = Object.assign({}, st, { mode: 'uf', f: ff });
+        const so = solveOperatingState(tst);
+        if (so) valid.push({ f: ff, p: so.p });
+      }
+      const mk = function (name, color, fn, unitFmt) {
+        return {
+          name: name, color: color, width: 2.2, snap: false,
+          points: valid.map(item => [item.f, fn(item.p)]),
+          tip: function (x, y) { return 'f₁ = ' + fmt(x, 1) + ' Гц, ' + unitFmt(y); }
+        };
+      };
+      const ideal = [];
+      for (let ff = 5; ff <= 60.001; ff += 2.5) ideal.push([ff, 2 * Math.PI * ff / st.p]);
+      const curOk = op && st.mode === 'uf';
+      const mRegw = [], mRege = [];
+      if (curOk) {
+        mRegw.push({ x: st.f, y: op.w, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: function () { return 'f₁ = ' + fmt(st.f, 1) + ' Гц, ω = ' + fmt(op.w, 1) + ' рад/с'; } });
+        mRege.push({ x: st.f, y: Math.max(0, op.eta * 100), color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: function () { return 'f₁ = ' + fmt(st.f, 1) + ' Гц, η = ' + fmt(Math.max(0, op.eta * 100), 1) + ' %'; } });
+        mRege.push({ x: st.f, y: op.cosfi * 100, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: function () { return 'f₁ = ' + fmt(st.f, 1) + ' Гц, cos φ = ' + fmt(op.cosfi, 3); } });
+      }
+      res.regw = {
+        series: [
+          mk('ω(f₁)', C.blue, function (o) { return o.w; }, function (y) { return 'ω = ' + fmt(y, 1) + ' рад/с'; }),
+          { name: 'ω₀ = 2π·f₁/p', color: C.gray, width: 1.6, dash: [6, 4], points: ideal, snap: false, tip: function (x, y) { return 'f₁ = ' + fmt(x, 1) + ' Гц, ω₀ = ' + fmt(y, 1) + ' рад/с'; } }
+        ],
+        markers: mRegw
+      };
+      res.rege = {
+        series: [
+          mk('η(f₁), %', C.green, function (o) { return Math.max(0, o.eta * 100); }, function (y) { return 'η = ' + fmt(y, 1) + ' %'; }),
+          mk('cos φ(f₁) · 100, %', C.violet, function (o) { return o.cosfi * 100; }, function (y) { return 'cos φ = ' + fmt(y / 100, 3); })
+        ],
+        markers: mRege
+      };
+      res.regp = {
+        series: [
+          mk('P₁ — потребляемая', C.blue, function (o) { return o.P1 / 1000; }, function (y) { return 'P₁ = ' + fmt(y, 3) + ' кВт'; }),
+          mk('Pэм — через зазор', C.orange, function (o) { return o.Pag / 1000; }, function (y) { return 'Pэм = ' + fmt(y, 3) + ' кВт'; }),
+          mk('P₂ — механическая', C.green, function (o) { return o.P2 / 1000; }, function (y) { return 'P₂ = ' + fmt(y, 3) + ' кВт'; }),
+          mk('ΔP∑ — потери', C.red, function (o) { return (o.P1 - o.P2) / 1000; }, function (y) { return 'ΔP∑ = ' + fmt(y, 3) + ' кВт'; })
+        ],
+        markers: []
+      };
+    }
+
+    // 12. Компенсация скольжения (упрощённая модель: f_out = f₁ + k·s·fном)
+    {
+      const fset = st.f, poles = st.p;
+      const compDefs = [
+        { k: 0, name: 'k = 0 % (без компенсации)', color: C.gray, width: 1.8, dash: [6, 4] },
+        { k: 0.5, name: 'k = 50 %', color: C.teal, width: 2.1 },
+        { k: 1, name: 'k = 100 %', color: C.blue, width: 2.5 }
+      ];
+      const series = compDefs.map(item => {
+        const pts = [];
+        for (let i = 0; i <= 170; i++) {
+          const s = 0.0005 + (0.45 - 0.0005) * i / 170;
+          const fAct = fset + item.k * s * F_NOM;
+          const tst = Object.assign({}, st, { mode: 'uf', f: fAct });
+          const pt = calcPoint(tst, s);
+          const wAct = 2 * Math.PI * fAct / poles * (1 - s);
+          pts.push([pt.M, wAct]);
+        }
+        return {
+          name: item.name, color: item.color, width: item.width, dash: item.dash || [], points: pts, snap: false,
+          tip: function (x, y) { return item.name + ': M = ' + fmt(x, 2) + ' Н·м, ω = ' + fmt(y, 1) + ' рад/с'; }
+        };
+      });
+      const loadLine = [];
+      const wTop = Math.max.apply(null, series[2].points.map(p => p[1])) * 1.02;
+      for (let i = 0; i <= 70; i++) {
+        const w = wTop * i / 70;
+        loadLine.push([loadM(w), w]);
+      }
+      series.push({
+        name: 'Mс(ω) — нагрузка', color: C.ochre, width: 1.8, dash: [6, 4], points: loadLine, snap: false,
+        tip: function (x, y) { return 'Mс = ' + fmt(x, 2) + ' Н·м, ω = ' + fmt(y, 1) + ' рад/с'; }
+      });
+      res.comp = { series: series, markers: [] };
+    }
+
+    // 13. Замкнутая система: энергетические показатели от момента нагрузки
+    {
+      const wSet = w0 * 0.95;
+      const ptsEta = [], ptsCos = [];
+      const maxF = 62;
+      let best = null;
+      for (let i = 1; i <= 240; i++) {
+        const s = 0.75 * i / 240;
+        const fAct = st.p * wSet / (2 * Math.PI * (1 - s));
+        if (fAct > maxF) break;
+        const tst = Object.assign({}, st, { mode: 'uf', f: fAct });
+        const pt = calcPoint(tst, s);
+        ptsEta.push([pt.M, Math.max(0, pt.eta * 100)]);
+        ptsCos.push([pt.M, pt.cosfi * 100]);
+        if (!best || Math.abs(pt.M - st.Mc) < Math.abs(best.M - st.Mc)) best = pt;
+      }
+      const markers = [];
+      if (best && ptsEta.length) {
+        markers.push({ x: best.M, y: Math.max(0, best.eta * 100), color: C.dark, shape: 'circle', label: 'Ближайшая точка к Mс = ' + fmt(st.Mc, 1) + ' Н·м', tip: function () { return 'M = ' + fmt(best.M, 2) + ' Н·м, η = ' + fmt(Math.max(0, best.eta * 100), 1) + ' %'; } });
+        markers.push({ x: best.M, y: best.cosfi * 100, color: C.dark, shape: 'circle', label: 'Ближайшая точка к Mс = ' + fmt(st.Mc, 1) + ' Н·м', tip: function () { return 'M = ' + fmt(best.M, 2) + ' Н·м, cos φ = ' + fmt(best.cosfi, 3); } });
+      }
+      res.closed = {
+        series: [
+          { name: 'η(M), %', color: C.green, width: 2.4, points: ptsEta, snap: false, tip: function (x, y) { return 'M = ' + fmt(x, 2) + ' Н·м, η = ' + fmt(y, 1) + ' %'; } },
+          { name: 'cos φ(M) · 100, %', color: C.violet, width: 2.2, points: ptsCos, snap: false, tip: function (x, y) { return 'M = ' + fmt(x, 2) + ' Н·м, cos φ = ' + fmt(y / 100, 3); } }
+        ],
+        markers: markers
+      };
+    }
+
     return res;
   }
 
@@ -754,6 +973,66 @@
         { label: 'P₂ — механическая', type: 'line', color: 'green' }, { label: 'ΔP∑ — потери', type: 'line', color: 'red' },
         { label: 's раб.', type: 'vline', color: 'dark' }
       ]
+    },
+    {
+      id: 'family', extra: true, labs: [5, 6],
+      title: 'Семейство МХ разомкнутой системы ПЧ–АД (U/f = const)',
+      sub: 'Механические характеристики ω(M) при f₁ = 10, 20, 30, 40, 50 Гц; U/f = const. Красная линия — текущий режим',
+      xLabel: 'Момент M, Н·м', yLabel: 'ω, рад/с', xZero: true, yZero: true, xFixed: null, yFixed: null, ref: false,
+      legend: [
+        { label: 'f₁ = 10 Гц', type: 'line', color: 'teal' }, { label: 'f₁ = 20 Гц', type: 'line', color: 'green' },
+        { label: 'f₁ = 30 Гц', type: 'line', color: 'ochre' }, { label: 'f₁ = 40 Гц', type: 'line', color: 'violet' },
+        { label: 'f₁ = 50 Гц', type: 'line', color: 'blue' }, { label: 'текущий режим', type: 'line', color: 'red' },
+        { label: 'рабочая точка', type: 'dot', color: 'dark' }
+      ]
+    },
+    {
+      id: 'regw', extra: true, labs: [6],
+      title: 'Регулировочная характеристика ω(f₁) разомкнутой системы ПЧ–АД',
+      sub: 'Скорость при U/f = const и текущем моменте нагрузки Mс; серая штриховая — идеальное ω₀ = 2π·f₁/p',
+      xLabel: 'Частота f₁, Гц', yLabel: 'ω, рад/с', xZero: true, yZero: true, xFixed: [0, 60], yFixed: null, ref: false,
+      legend: [
+        { label: 'ω(f₁) при Mс', type: 'line', color: 'blue' }, { label: 'ω₀ = 2π·f₁/p', type: 'dash', color: 'gray' },
+        { label: 'рабочая точка', type: 'dot', color: 'dark' }
+      ]
+    },
+    {
+      id: 'rege', extra: true, labs: [6, 8],
+      title: 'Энергетические показатели при регулировании f₁ (U/f = const)',
+      sub: 'КПД η(f₁) и коэффициент мощности cos φ(f₁) при текущем моменте нагрузки; по вертикали проценты',
+      xLabel: 'Частота f₁, Гц', yLabel: 'η, cos φ · 100, %', xZero: true, yZero: true, xFixed: [0, 60], yFixed: [0, 100], ref: false,
+      legend: [
+        { label: 'η(f₁)', type: 'line', color: 'green' }, { label: 'cos φ(f₁) · 100', type: 'line', color: 'violet' }
+      ]
+    },
+    {
+      id: 'regp', extra: true, labs: [8],
+      title: 'Мощности от частоты f₁ (разомкнутая система, U/f = const)',
+      sub: 'P₁ — потребляемая, Pэм — через зазор, P₂ — механическая, ΔP∑ — потери; при текущем моменте нагрузки',
+      xLabel: 'Частота f₁, Гц', yLabel: 'Мощность, кВт', xZero: true, yZero: true, xFixed: [0, 60], yFixed: null, ref: false,
+      legend: [
+        { label: 'P₁ — потребляемая', type: 'line', color: 'blue' }, { label: 'Pэм — через зазор', type: 'line', color: 'orange' },
+        { label: 'P₂ — механическая', type: 'line', color: 'green' }, { label: 'ΔP∑ — потери', type: 'line', color: 'red' }
+      ]
+    },
+    {
+      id: 'comp', extra: true, labs: [7],
+      title: 'Влияние компенсации скольжения в разомкнутой системе ПЧ–АД',
+      sub: 'Механические характеристики ω(M) при U/f = const: f_out = f₁ + k·s·fном; k = 0, 50, 100 %. Пунктир — нагрузка Mс(ω)',
+      xLabel: 'Момент M, Н·м', yLabel: 'ω, рад/с', xZero: true, yZero: true, xFixed: null, yFixed: null, ref: false,
+      legend: [
+        { label: 'k = 0 % (без компенсации)', type: 'dash', color: 'gray' }, { label: 'k = 50 %', type: 'line', color: 'teal' },
+        { label: 'k = 100 %', type: 'line', color: 'blue' }, { label: 'Mс(ω) — нагрузка', type: 'dash', color: 'ochre' }
+      ]
+    },
+    {
+      id: 'closed', extra: true, labs: [9],
+      title: 'Замкнутая система ПЧ–АД: энергетические показатели от момента',
+      sub: 'Скорость поддерживается постоянной (ω = 0,95·ω₀); с ростом нагрузки ПЧ повышает f₁. η и cos φ в %',
+      xLabel: 'Момент нагрузки M, Н·м', yLabel: 'η, cos φ · 100, %', xZero: true, yZero: true, xFixed: null, yFixed: [0, 100], ref: false,
+      legend: [
+        { label: 'η(M)', type: 'line', color: 'green' }, { label: 'cos φ(M) · 100', type: 'line', color: 'violet' }
+      ]
     }
   ];
 
@@ -812,6 +1091,7 @@
     const def = ch.def, data = ch.data;
     if (!data) return;
     const canvas = ch.canvas, ctx = ch.ctx;
+    if (canvas.offsetParent === null) { ch.hoverables = []; return; }
     const rect = canvas.getBoundingClientRect();
     const W = Math.max(260, Math.round(rect.width || 520));
     const H = Math.max(200, Math.round(rect.height || 292));
@@ -1020,7 +1300,7 @@
     box.innerHTML = '';
     CHART_DEFS.forEach(def => {
       const card = document.createElement('article');
-      card.className = 'chart-card';
+      card.className = 'chart-card' + (def.extra ? ' chart-hidden' : '');
       card.innerHTML =
         '<h3>' + def.title + '</h3>' +
         '<p class="sub">' + def.sub + '</p>' +
@@ -1030,7 +1310,7 @@
       const legendEl = card.querySelector('.legend');
       buildLegend(legendEl, def);
       const canvas = card.querySelector('canvas');
-      const ch = { id: def.id, def, canvas, ctx: canvas.getContext('2d'), data: null, hoverables: [], legendEl };
+      const ch = { id: def.id, def, canvas, ctx: canvas.getContext('2d'), data: null, hoverables: [], legendEl, card };
       let hoverRaf = null;
       const hideTip = () => { tooltipEl.classList.remove('show'); };
       canvas.addEventListener('pointermove', e => {
@@ -1147,6 +1427,7 @@
       (ch.data.series || []).forEach(s => { s.hoverable = true; });
       drawChart(ch);
     });
+    drawLabDemo();
   }
 
   let rafId = null;
@@ -1303,6 +1584,504 @@
     }
   }
 
+  // ---------- лабораторные опыты 3–13 ----------
+  const CHART_NAMES = {
+    mx: 'Механическая характеристика ω(M)', emx: 'Электромеханическая ω(I₁)',
+    ms: 'Момент от скольжения M(s)', sm: 'Скольжение s(M)', is: 'Токи I(s)',
+    eta: 'КПД и cos φ', powers: 'Мощности P(s)', energy: 'Энергетическая диаграмма',
+    family: 'Семейство МХ при разных f₁ (U/f)', regw: 'Регулировочная ω(f₁)',
+    rege: 'Энергетические показатели от f₁', regp: 'Мощности от f₁',
+    comp: 'Компенсация скольжения', closed: 'Замкнутая система: η(M), cos φ(M)'
+  };
+
+  const LABS = [
+    {
+      id: 3, short: 'МХ и ЭМХ',
+      title: 'Исследование механических и электромеханических характеристик асинхронного двигателя с короткозамкнутым ротором',
+      goal: 'Снять и построить механическую ω(M), M(s) и электромеханическую ω(I₁) характеристики АДКЗ; определить Mmax, sкр, Mпуск, Iпуск.',
+      steps: [
+        'М1: f₁ = 50 Гц, закон U/f = const; М2: тормозной момент от 0 плавно увеличивать до Mmax.',
+        'На каждой установившейся точке фиксируйте ω, M, I₁, меняя Mс ползунком «Момент нагрузки Mс»: точки с s < sкр устойчивы.',
+        'По графикам ω(M), M(s) и ω(I₁) найдите Mmax, sкр, Mпуск; ветвь s > sкр снимают по Клоссу или в динамике (опыт 10).'
+      ],
+      charts: ['mx', 'emx', 'ms', 'sm'],
+      actions: [
+        { label: 'Номинал: 50 Гц, 380 В', preset: true },
+        { label: 'Холостой ход Mс = 0', patch: { Mc: 0 } },
+        { label: 'Нагрузка Mс = 12 Н·м', patch: { Mc: 12 } }
+      ],
+      note: 'Жёсткая характеристика АДКЗ: sном ≈ 2–8 %, sкр ≈ 10–25 %, Mmax/Mном ≈ 2–2,5; Iпуск/Iном ≈ 5–8.'
+    },
+    {
+      id: 4, short: 'Потери',
+      title: 'Определение потерь мощности в установившемся режиме работы асинхронного электродвигателя (построение энергетической диаграммы)',
+      goal: 'Разделить потребляемую мощность P₁ на полезную мощность P₂ и потери ΔPэл1, ΔPст, ΔPэл2; построить энергетическую диаграмму и оценить КПД.',
+      steps: [
+        'Холостой ход (Mс = 0): записать I₁, cos φ, M, ω — по этим данным определяют ΔPмех и ΔPст.',
+        'Нагрузить двигатель (Mс = 12 Н·м), дождаться установившегося режима; снять P₁, I₁, cos φ, M, ω, s.',
+        'Проверить баланс P₁ = P₂ + ΔPэл1 + ΔPст + ΔPэл2 по блоку «Энергетическая диаграмма» внизу страницы.'
+      ],
+      charts: ['energy', 'eta', 'powers', 'is'],
+      actions: [
+        { label: 'Холостой ход Mс = 0', patch: { Mc: 0 } },
+        { label: 'Нагрузка Mс = 12 Н·м', patch: { Mc: 12 } }
+      ],
+      note: 'В модели не заданы механические и добавочные потери, поэтому P₂ — полная механическая мощность Pэм·(1 − s).'
+    },
+    {
+      id: 5, short: 'Семейство МХ',
+      title: 'Исследование механических характеристик разомкнутой системы ПЧ–АД',
+      goal: 'Получить семейство механических характеристик АД при питании от ПЧ с законом U/f = const при разных f₁; оценить жёсткость и перегрузочную способность.',
+      steps: [
+        'Выберите частоты f₁ = 10, 20, 30, 40, 50 Гц кнопками ниже или ползунком «Частота f₁»; закон напряжения — U/f = const.',
+        'На графике «Семейство МХ…» сравните ω₀ = 2π·f₁/p, наклон рабочего участка, Mmax и sкр при разных f₁.',
+        'Убедитесь, что при U/f = const форма характеристики в относительных единицах сохраняется, а sкр растёт при снижении f₁ (влияние R₁).'
+      ],
+      charts: ['family', 'mx'],
+      actions: [
+        { label: 'f₁ = 50 Гц', preset: true },
+        { label: 'f₁ = 40 Гц', preset: true, patch: { mode: 'uf', f: 40 } },
+        { label: 'f₁ = 30 Гц', preset: true, patch: { mode: 'uf', f: 30 } },
+        { label: 'f₁ = 20 Гц', preset: true, patch: { mode: 'uf', f: 20 } },
+        { label: 'f₁ = 10 Гц', preset: true, patch: { mode: 'uf', f: 10 } }
+      ]
+    },
+    {
+      id: 6, short: 'Регулировочные',
+      title: 'Исследование регулировочных характеристик разомкнутой системы ПЧ–АД',
+      goal: 'Исследовать зависимость скорости ω и энергетических показателей от частоты управления f₁ при постоянном моменте нагрузки в разомкнутой системе U/f = const.',
+      steps: [
+        'Задайте момент нагрузки Mс (например, 12 Н·м) и закон U/f = const.',
+        'На графике «Регулировочная характеристика ω(f₁)» оцените линейность ω(f₁) и отличие от идеальной прямой ω₀ = 2π·f₁/p.',
+        'По графику «Энергетические показатели при регулировании f₁» проследите изменение КПД и cos φ при снижении частоты; сравните с опытом 8.'
+      ],
+      charts: ['regw', 'rege', 'family'],
+      actions: [
+        { label: 'Номинал: 50 Гц', preset: true },
+        { label: 'f₁ = 25 Гц', preset: true, patch: { mode: 'uf', f: 25 } },
+        { label: 'f₁ = 10 Гц', preset: true, patch: { mode: 'uf', f: 10 } }
+      ],
+      note: 'Кривые строятся при текущем моменте нагрузки Mс и пересчитываются при его изменении.'
+    },
+    {
+      id: 7, short: 'Компенсация s',
+      title: 'Исследование влияния компенсации скольжения в разомкнутой системе ПЧ–АД',
+      goal: 'Оценить, как компенсация скольжения повышает жёсткость механической характеристики и точность поддержания скорости в разомкнутой системе ПЧ–АД.',
+      steps: [
+        'Установите f₁ = 50 Гц, закон U/f = const, Mс = 12 Н·м.',
+        'На графике «Влияние компенсации скольжения» сравните кривые k = 0 %, 50 %, 100 % при законе f_out = f₁ + k·s·fном.',
+        'Оцените, как при k → 100 % рабочая точка приближается к ω₀: статическая ошибка по скорости уменьшается, но сохраняется влияние нагрузки на ток и нагрев.'
+      ],
+      charts: ['comp', 'mx'],
+      actions: [
+        { label: 'f₁ = 50 Гц, Mс = 12 Н·м', preset: true },
+        { label: 'f₁ = 25 Гц, Mс = 12 Н·м', preset: true, patch: { mode: 'uf', f: 25 } }
+      ],
+      note: 'Модель упрощённая: компенсация задаётся добавкой k·s·fном к частоте ПЧ; в реальном ПЧ используется оценка скольжения по току/моменту.'
+    },
+    {
+      id: 8, short: 'Энергия (разомкн.)',
+      title: 'Исследование энергетических показателей разомкнутой системы ПЧ–АД',
+      goal: 'Определить, как КПД, cos φ, потребляемая мощность и потери в разомкнутой системе ПЧ–АД (U/f = const) зависят от частоты f₁ и нагрузки.',
+      steps: [
+        'Выберите нагрузку Mс и меняйте частоту f₁ (кнопки или ползунок); закон U/f = const.',
+        'На графиках «Энергетические показатели при регулировании f₁» и «Мощности от частоты f₁» оцените η(f₁), cos φ(f₁), P₁(f₁) и потери.',
+        'Сравните режимы при f₁ = 50, 30 и 10 Гц: при снижении f₁ растут относительные потери в меди статора и падает cos φ.'
+      ],
+      charts: ['rege', 'regp', 'powers', 'eta'],
+      actions: [
+        { label: 'Mс = 12 Н·м, f₁ = 50 Гц', preset: true },
+        { label: 'Mс = 6 Н·м, f₁ = 50 Гц', preset: true, patch: { Mc: 6 } },
+        { label: 'Mс = 12 Н·м, f₁ = 25 Гц', preset: true, patch: { f: 25, mode: 'uf' } }
+      ]
+    },
+    {
+      id: 9, short: 'Энергия (замкн.)',
+      title: 'Исследование энергетических показателей замкнутой системы ПЧ–АД',
+      goal: 'Оценить энергетические показатели замкнутой по скорости системы ПЧ–АД: при изменении нагрузки скорость поддерживается постоянной за счёт регулирования частоты.',
+      steps: [
+        'На графике «Замкнутая система ПЧ–АД: энергетические показатели от момента» рассмотрите η(M) и cos φ(M) при постоянной скорости ω = 0,95·ω₀.',
+        'Сравните с разомкнутой системой (опыт 8): в замкнутой системе при росте момента ПЧ повышает f₁, сохраняя скорость; cos φ и КПД меняются слабее.',
+        'Точка, ближайшая к текущему Mс, отмечена маркером; меняйте Mс и параметры двигателя.'
+      ],
+      charts: ['closed', 'eta', 'powers'],
+      actions: [
+        { label: 'Mс = 12 Н·м', preset: true },
+        { label: 'Mс = 6 Н·м', preset: true, patch: { Mc: 6 } }
+      ],
+      note: 'Модель статическая: контур скорости идеализирован, частота f₁ увеличивается ровно настолько, чтобы удержать заданную скорость.'
+    },
+    {
+      id: 10, short: 'Переходные процессы',
+      title: 'Исследование переходных процессов в системе ПЧ–АД',
+      goal: 'Исследовать переходные процессы пуска и наброса нагрузки в системе ПЧ–АД с законом U/f = const при разной инерции J и времени разгона.',
+      steps: [
+        'В блоке ниже задайте момент инерции J, время разгона t_р и время наброса нагрузки t_н (момент Mс берётся с левого ползунка).',
+        'На графиках ω(t), M(t), I₁(t) видны разгон, заброс тока и момента, а также реакция на наброс нагрузки в момент t_н.',
+        'Сравните: меньше J → быстрее разгон и больше динамический заброс момента; меньше t_р → сильнее ток при разгоне.'
+      ],
+      charts: ['mx'],
+      actions: [{ label: 'Номинал: f₁ = 50 Гц, Mс = 12 Н·м', preset: true }],
+      demo: 'trans',
+      note: 'Упрощённая динамическая модель: J·dω/dt = Mэм − Mс; ПЧ линейно повышает f₁ от 0 до уставки; нагрузка ступенькой прикладывается в момент t_н.'
+    },
+    {
+      id: 11, short: 'Источник момента',
+      title: 'Исследование работы ПЧ–АД в качестве источника момента',
+      goal: 'Показать, что при работе ПЧ в режиме регулирования момента заданная величина M удерживается приводом, а скорость определяется моментом нагрузки.',
+      steps: [
+        'В режиме моментного управления ПЧ задаёт момент M, а не скорость; рабочая точка на механической характеристике ω(M) смещается по кривой нагрузки.',
+        'В виртуальном стенде задавайте момент нагрузки Mс ползунком: при постоянном моменте линия нагрузки вертикальна, при вентиляторной — Mс ∝ ω².',
+        'Пока Mс < Mmax, привод удерживает момент; при Mс > Mmax наступает опрокидывание — появляется предупреждение.'
+      ],
+      charts: ['mx', 'emx'],
+      actions: [
+        { label: 'Mс = 6 Н·м (const)', preset: true, patch: { Mc: 6, loadType: 'const' } },
+        { label: 'Mс = 12 Н·м (const)', preset: true, patch: { Mc: 12, loadType: 'const' } },
+        { label: 'Вентилятор Mс = 20 Н·м', preset: true, patch: { Mc: 20, loadType: 'fan' } }
+      ],
+      note: 'В модели моментный режим иллюстрируется установившимися точками M(ω) при заданном Mс; переходные процессы момента — в опыте 10.'
+    },
+    {
+      id: 12, short: 'ПЛК',
+      title: 'Управление преобразователем частоты посредством встроенного ПЛК',
+      goal: 'Показать управление ПЧ по программе встроенного ПЛК: ступенчатое изменение уставки частоты f₁ и реакцию привода в переходном режиме.',
+      steps: [
+        'В блоке ниже программа ПЛК по шагам задаёт уставку: 0 → f₁/2 → f₁ → f₁/2 → 0.',
+        'На графиках ω(t), M(t), I₁(t) видны переходные процессы при переключении ступеней и набросе нагрузки в момент t_н.',
+        'Меняйте J и момент нагрузки Mс: оцените, как программа удерживает скорость на ступенях и как влияет инерция.'
+      ],
+      charts: ['mx'],
+      actions: [{ label: 'Номинал: f₁ = 50 Гц', preset: true }],
+      demo: 'plc',
+      note: 'Упрощённая иллюстрация программы ПЛК: временная диаграмма уставок f₁(t) и реакция механической части; конкретный синтаксис инструкций зависит от модели преобразователя.'
+    },
+    {
+      id: 13, short: 'Позиционирование',
+      title: 'Исследование алгоритмов позиционирования в системе ПЧ–АД',
+      goal: 'Изучить трапецеидальный алгоритм позиционирования: разгон с постоянным ускорением, движение с постоянной скоростью, торможение и выход в заданный угол.',
+      steps: [
+        'Задайте целевой угол φ, максимальную скорость ω_max и ускорение a в блоке ниже.',
+        'На графиках φ(t) и ω(t) виден трапецеидальный профиль скорости и выход в заданную позицию; при малом φ профиль становится треугольным (без участка постоянной скорости).',
+        'В реальной системе ПЧ–АД контур положения формирует уставку скорости, а ПЧ в замкнутом режиме отрабатывает её с ограничением момента/тока.'
+      ],
+      charts: ['mx'],
+      actions: [],
+      demo: 'pos',
+      note: 'Кинематический расчёт трапецеидального профиля (без учёта электромагнитных переходных процессов и ограничения момента); S-образные алгоритмы сглаживают ускорение.'
+    }
+  ];
+
+  const LAB_BY_ID = {};
+  LABS.forEach(l => { LAB_BY_ID[l.id] = l; });
+  const labDemo = { J: 0.05, Tramp: 1.0, Tload: 1.2, target: 20, wmax: 40, acc: 100 };
+  let currentLab = null;
+
+  const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function initLabs() {
+    const chips = $('lab-chips');
+    chips.innerHTML = LABS.map(l =>
+      '<button class="lab-chip" type="button" data-lab="' + l.id + '" title="' + escHtml(l.title) + '"><span class="n">' + l.id + '</span><span>' + escHtml(l.short) + '</span></button>'
+    ).join('');
+    chips.addEventListener('click', e => {
+      const btn = e.target.closest('.lab-chip');
+      if (!btn) return;
+      selectLab(parseInt(btn.dataset.lab, 10));
+    });
+  }
+
+  function renderLabDetail(lab) {
+    const detail = $('lab-detail');
+    const actionsHtml = lab.actions && lab.actions.length
+      ? '<h4>Настройки стенда</h4><div class="lab-actions">' + lab.actions.map((a, i) =>
+          '<button type="button" class="ghost" data-lab-action="' + i + '">' + escHtml(a.label) + '</button>').join('') + '</div>'
+      : '';
+    detail.innerHTML =
+      '<h3>Опыт ' + lab.id + '. ' + escHtml(lab.title) + '</h3>' +
+      '<p class="goal"><b>Цель:</b> ' + escHtml(lab.goal) + '</p>' +
+      '<div class="lab-cols">' +
+        '<div><h4>Ход работы</h4><ol class="lab-steps">' + lab.steps.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ol></div>' +
+        '<div>' +
+          '<h4>На что смотреть</h4>' +
+          '<p class="lab-charts">' + lab.charts.map(id => '<b>' + escHtml(CHART_NAMES[id] || id) + '</b>').join(' · ') + '</p>' +
+          actionsHtml +
+          (lab.note ? '<p class="lab-note">' + escHtml(lab.note) + '</p>' : '') +
+        '</div>' +
+      '</div>';
+    detail.querySelectorAll('[data-lab-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = lab.actions[parseInt(btn.dataset.labAction, 10)];
+        if (!act) return;
+        const base = act.preset ? DEFAULTS : state;
+        state = Object.assign({}, base, act.patch || {});
+        syncInputsToState();
+        renderReadouts();
+        schedule();
+      });
+    });
+  }
+
+  function demoDigits(key) {
+    return key === 'J' ? 3 : (key === 'Tramp' ? 2 : (key === 'Tload' || key === 'target' ? 1 : 0));
+  }
+
+  function demoControl(key, label, min, max, step, val, digits) {
+    return '<label class="ctl"><div class="ctl-top"><span class="ctl-name">' + label + '</span><output class="val" id="demo-out-' + key + '">' + fmt(val, digits) + '</output></div>' +
+      '<input type="range" data-demo-key="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
+  }
+
+  function miniCard(id, title) {
+    return '<div class="mini-card"><div class="mini-title">' + title + '</div><div class="mini-canvas"><canvas id="' + id + '"></canvas></div></div>';
+  }
+
+  function renderLabScaffold(lab) {
+    const demo = $('lab-demo');
+    if (!lab.demo) { demo.innerHTML = ''; return; }
+    if (lab.demo === 'trans' || lab.demo === 'plc') {
+      demo.innerHTML =
+        '<div class="demo-controls">' +
+          demoControl('J', 'Момент инерции J, кг·м²', 0.01, 0.3, 0.005, labDemo.J, 3) +
+          demoControl('Tramp', 'Время разгона t_р, с', 0.2, 2.5, 0.05, labDemo.Tramp, 2) +
+          demoControl('Tload', 'Момент наброса нагрузки t_н, с', 0, 2.5, 0.1, labDemo.Tload, 1) +
+        '</div>' +
+        '<div class="demo-charts">' +
+          miniCard('dch-w', 'Скорость ω(t), рад/с') +
+          miniCard('dch-m', 'Момент M(t), Н·м') +
+          miniCard('dch-i', 'Ток статора I₁(t), А') +
+        '</div>' +
+        '<div class="demo-note" id="demo-note"></div>';
+    } else if (lab.demo === 'pos') {
+      demo.innerHTML =
+        '<div class="demo-controls">' +
+          demoControl('target', 'Целевой угол φ, рад', 2, 60, 0.5, labDemo.target, 1) +
+          demoControl('wmax', 'Макс. скорость ω_max, рад/с', 10, 140, 5, labDemo.wmax, 0) +
+          demoControl('acc', 'Ускорение a, рад/с²', 20, 300, 10, labDemo.acc, 0) +
+        '</div>' +
+        '<div class="demo-charts two">' +
+          miniCard('dch-phi', 'Угол φ(t), рад') +
+          miniCard('dch-w', 'Скорость ω(t), рад/с') +
+        '</div>' +
+        '<div class="demo-note" id="demo-note"></div>';
+    }
+    demo.querySelectorAll('input[data-demo-key]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const key = inp.dataset.demoKey;
+        labDemo[key] = parseFloat(inp.value);
+        const out = $('demo-out-' + key);
+        if (out) out.textContent = fmt(labDemo[key], demoDigits(key));
+        drawLabDemo();
+      });
+    });
+  }
+
+  function applyLabVisibility() {
+    const lab = currentLab !== null ? LAB_BY_ID[currentLab] : null;
+    const rel = lab ? lab.charts : [];
+    charts.forEach(ch => {
+      const isExtra = !!ch.def.extra;
+      const show = !isExtra || (lab && ch.def.labs && ch.def.labs.indexOf(currentLab) >= 0);
+      ch.card.classList.toggle('chart-hidden', !show);
+      ch.card.classList.toggle('related', !!show && rel.indexOf(ch.id) >= 0);
+    });
+    const energyEl = document.querySelector('.energy');
+    if (energyEl) energyEl.classList.toggle('related', rel.indexOf('energy') >= 0);
+  }
+
+  function selectLab(id) {
+    const lab = LAB_BY_ID[id];
+    if (!lab) return;
+    currentLab = id;
+    document.querySelectorAll('.lab-chip').forEach(b => b.classList.toggle('active', parseInt(b.dataset.lab, 10) === id));
+    renderLabDetail(lab);
+    renderLabScaffold(lab);
+    applyLabVisibility();
+    updateAll();
+  }
+
+  // ---------- мини-график для демонстраций опытов ----------
+  function drawMiniChart(canvas, opt) {
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const W = Math.max(180, Math.round(rect.width)), H = Math.max(140, Math.round(rect.height));
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const m = { l: 52, r: 12, t: 10, b: 32 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const xs = [], ys = [];
+    (opt.series || []).forEach(s => s.points.forEach(p => { if (isFinite(p[0]) && isFinite(p[1])) { xs.push(p[0]); ys.push(p[1]); } }));
+    if (!xs.length) return;
+    let xmin = Math.min.apply(null, xs), xmax = Math.max.apply(null, xs);
+    let ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    let xpad = (xmax - xmin) * 0.04 || 0.1, ypad = (ymax - ymin) * 0.08 || 0.1;
+    if (opt.xZero) xmin = Math.min(0, xmin); else xmin -= xpad;
+    if (opt.yZero) ymin = Math.min(0, ymin); else ymin -= ypad;
+    xmax += xpad; ymax += ypad;
+    const sx = niceScale(xmin, xmax, 5), sy = niceScale(ymin, ymax, 4);
+    const X = v => m.l + (v - sx.min) / (sx.max - sx.min) * pw;
+    const Y = v => m.t + ph - (v - sy.min) / (sy.max - sy.min) * ph;
+
+    ctx.fillStyle = C.plot; ctx.fillRect(m.l, m.t, pw, ph);
+    ctx.lineWidth = 1; ctx.strokeStyle = C.grid; ctx.beginPath();
+    sx.ticks.forEach(v => { const x = Math.round(X(v)) + 0.5; ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); });
+    sy.ticks.forEach(v => { const y = Math.round(Y(v)) + 0.5; ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); });
+    ctx.stroke();
+    // нулевые линии
+    ctx.strokeStyle = C.zeroLine; ctx.lineWidth = 2; ctx.beginPath();
+    if (sx.min <= 0 && sx.max >= 0) { const x0 = Math.round(X(0)) + 0.5; ctx.moveTo(x0, m.t); ctx.lineTo(x0, m.t + ph); }
+    if (sy.min <= 0 && sy.max >= 0) { const y0 = Math.round(Y(0)) + 0.5; ctx.moveTo(m.l, y0); ctx.lineTo(m.l + pw, y0); }
+    ctx.stroke(); ctx.lineWidth = 1;
+
+    ctx.fillStyle = C.tick; ctx.font = '10px "Segoe UI", sans-serif';
+    const fx = tickFmt(sx.step), fy = tickFmt(sy.step);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    sx.ticks.forEach(v => { if (v >= sx.min - 1e-9 && v <= sx.max + 1e-9) ctx.fillText(fx(v), X(v), m.t + ph + 6); });
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    sy.ticks.forEach(v => { if (v >= sy.min - 1e-9 && v <= sy.max + 1e-9) ctx.fillText(fy(v), m.l - 7, Y(v)); });
+    ctx.fillStyle = C.axisTitle; ctx.font = '600 10.5px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(opt.xLabel || '', m.l + pw / 2, H - 4);
+
+    ctx.strokeStyle = C.plotBorder; ctx.lineWidth = 1; ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw - 1, ph - 1);
+
+    ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, pw, ph); ctx.clip();
+    (opt.series || []).forEach(s => {
+      const pts = s.points; if (!pts || pts.length < 2) return;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < pts.length; i++) {
+        const x = X(pts[i][0]), y = Y(pts[i][1]);
+        if (!isFinite(x) || !isFinite(y)) continue;
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = s.color || C.blue; ctx.lineWidth = s.width || 2.1;
+      ctx.setLineDash(s.dash || []); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+    if (opt.markers) opt.markers.forEach(mk => {
+      const x = X(mk.x), y = Y(mk.y); if (!isFinite(x) || !isFinite(y)) return;
+      ctx.beginPath(); ctx.arc(x, y, 4.8, 0, Math.PI * 2);
+      ctx.fillStyle = mk.color || C.dark; ctx.fill();
+      ctx.strokeStyle = C.markerStroke || C.plot; ctx.lineWidth = 1.6; ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  // ---------- переходные процессы (опыты 10 и 12) ----------
+  function freqProfile(t, fset, kind, Tramp) {
+    if (kind === 'plc') {
+      const fHalf = fset * 0.5;
+      const t1 = Math.max(0.05, Tramp * 0.6);
+      if (t < t1) return fHalf * t / t1;
+      if (t < t1 + 0.4) return fHalf;
+      const t2s = t1 + 0.4, t2e = t2s + Math.max(0.05, Tramp * 0.4);
+      if (t < t2e) return fHalf + (fset - fHalf) * (t - t2s) / (t2e - t2s);
+      if (t < t2e + 0.7) return fset;
+      const t3s = t2e + 0.7, t3e = t3s + 0.3;
+      if (t < t3e) return fset * (1 - 0.5 * (t - t3s) / 0.3);
+      if (t < t3e + 0.2) return fHalf;
+      const t4s = t3e + 0.2, t4e = t4s + 0.35;
+      if (t < t4e) return fHalf * (1 - (t - t4s) / 0.35);
+      return 0;
+    }
+    return Math.min(fset, fset * t / Math.max(0.05, Tramp));
+  }
+
+  function simulateTransient(kind) {
+    const st = state;
+    const J = Math.max(0.005, labDemo.J);
+    const fset = st.f, poles = st.p;
+    const Ttotal = kind === 'plc' ? 5.2 : Math.min(7, Math.max(labDemo.Tramp, labDemo.Tload) + 1.7);
+    const dt = 0.006;
+    const steps = Math.round(Ttotal / dt);
+    const wSynNom = 2 * Math.PI * fset / poles;
+    let w = 0;
+    const rows = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i * dt;
+      const fcmd = freqProfile(t, fset, kind, labDemo.Tramp);
+      let Mem = 0, I1 = 0;
+      if (fcmd > 0.3) {
+        const tst = Object.assign({}, st, { mode: 'uf', f: fcmd });
+        const syn = 2 * Math.PI * fcmd / poles;
+        let s = 1 - w / syn;
+        if (s > 5) s = 5;
+        if (s < -5) s = -5;
+        const pt = calcPoint(tst, s);
+        Mem = pt.M; I1 = pt.I1;
+      }
+      let Mload = 0;
+      if (t >= labDemo.Tload) {
+        Mload = st.loadType === 'const' ? st.Mc : st.Mc * Math.pow(Math.max(0, w) / wSynNom, 2);
+      }
+      let acc = (Mem - Mload) / J;
+      let wNew = w + acc * dt;
+      if (w <= 1e-4 && wNew < 0 && Mem <= Mload) wNew = 0;
+      w = Math.max(0, wNew);
+      rows.push({ t: t, w: w, M: Mem, I: I1, f: fcmd });
+    }
+    return rows;
+  }
+
+  function drawLabDemo() {
+    if (currentLab === null) return;
+    const lab = LAB_BY_ID[currentLab];
+    if (!lab || !lab.demo) return;
+    if (lab.demo === 'pos') {
+      const target = labDemo.target, wmax = labDemo.wmax, acc = labDemo.acc;
+      const tAcc = wmax / acc; const dAcc = 0.5 * acc * tAcc * tAcc;
+      let t1, vPeak, cruise = 0, tTot, profileType;
+      if (2 * dAcc >= target) {
+        vPeak = Math.sqrt(acc * target); t1 = vPeak / acc; tTot = 2 * t1; profileType = 'треугольный';
+      } else {
+        vPeak = wmax; t1 = tAcc; cruise = (target - 2 * dAcc) / wmax; tTot = 2 * tAcc + cruise; profileType = 'трапецеидальный';
+      }
+      const phiPts = [], wPts = [];
+      const N = 220;
+      for (let i = 0; i <= N; i++) {
+        const t = tTot * i / N;
+        let phi, wv;
+        if (t <= t1) { wv = acc * t; phi = 0.5 * acc * t * t; }
+        else if (t <= t1 + cruise) { wv = vPeak; phi = dAcc + vPeak * (t - t1); }
+        else {
+          const td = t - (t1 + cruise);
+          wv = Math.max(0, vPeak - acc * td);
+          phi = dAcc + vPeak * cruise + vPeak * td - 0.5 * acc * td * td;
+        }
+        phi = Math.min(target, phi);
+        phiPts.push([t, phi]); wPts.push([t, wv]);
+      }
+      drawMiniChart($('dch-phi'), { series: [{ color: C.blue, width: 2.2, points: phiPts }], xLabel: 't, с', xZero: true, yZero: true });
+      drawMiniChart($('dch-w'), { series: [{ color: C.teal, width: 2.2, points: wPts }], xLabel: 't, с', xZero: true, yZero: true });
+      const note = $('demo-note');
+      if (note) note.innerHTML = 'Профиль: <b>' + profileType + '</b> · φ = ' + fmt(target, 1) + ' рад · ω_max = ' + fmt(vPeak, 1) + ' рад/с · время позиционирования ' + fmt(tTot, 2) + ' с · разгон/торможение ' + fmt(t1, 2) + ' с.';
+      return;
+    }
+    // trans / plc
+    const kind = lab.demo === 'plc' ? 'plc' : 'start';
+    const rows = simulateTransient(kind);
+    const wPts = rows.map(r => [r.t, r.w]);
+    const mPts = rows.map(r => [r.t, r.M]);
+    const iPts = rows.map(r => [r.t, r.I]);
+    drawMiniChart($('dch-w'), { series: [{ color: C.blue, width: 2.2, points: wPts }], xLabel: 't, с', xZero: true, yZero: true });
+    drawMiniChart($('dch-m'), { series: [{ color: C.red, width: 2.2, points: mPts }], xLabel: 't, с', xZero: true, yZero: true });
+    drawMiniChart($('dch-i'), { series: [{ color: C.green, width: 2.2, points: iPts }], xLabel: 't, с', xZero: true, yZero: true });
+    const note = $('demo-note');
+    if (note) {
+      let maxI = 0, maxM = -Infinity, minM = Infinity;
+      rows.forEach(r => { if (r.I > maxI) maxI = r.I; if (r.M > maxM) maxM = r.M; if (r.M < minM) minM = r.M; });
+      const last = rows[rows.length - 1];
+      note.innerHTML = 'Макс. ток I₁ = <b>' + fmt(maxI, 1) + ' А</b> · макс. момент M = <b>' + fmt(maxM, 1) + ' Н·м</b>' +
+        (minM < -0.05 ? ' · мин. момент M = <b>' + fmt(minM, 1) + ' Н·м</b>' : '') +
+        ' · конечная скорость ω = <b>' + fmt(last.w, 1) + ' рад/с</b>' +
+        (state.Mc > 0 ? (' · наброс нагрузки Mс = ' + fmt(state.Mc, 1) + ' Н·м при t = ' + fmt(labDemo.Tload, 1) + ' с') : ' · нагрузка не приложена (Mс = 0)') + '.';
+    }
+  }
+
   // ---------- тема ----------
   const btnTheme = $('btn-theme');
   function applyTheme(theme, persist) {
@@ -1320,7 +2099,7 @@
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => charts.forEach(ch => drawChart(ch)), 100);
+    resizeTimer = setTimeout(() => { charts.forEach(ch => drawChart(ch)); drawLabDemo(); }, 100);
   });
 
   makeCharts();
@@ -1330,7 +2109,8 @@
   reference.nominal = true;
   updateRefInfo();
   btnTheme.textContent = currentTheme === 'dark' ? '☀ Светлая тема' : '🌙 Тёмная тема';
-  updateAll();
+  initLabs();
+  selectLab(3);
 })();
 </script>
 </body>
