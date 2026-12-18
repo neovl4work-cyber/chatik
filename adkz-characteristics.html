@@ -218,6 +218,7 @@
   .sw.dot, .sw.square, .sw.diamond { width: 9px; height: 9px; border-radius: 50%; }
   .sw.square { border-radius: 2px; }
   .sw.diamond { border-radius: 1px; transform: rotate(45deg) scale(.86); }
+  .sw.triangle { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 10px; height: 9px; }
   .canvas-wrap { position: relative; width: 100%; height: 292px; }
   .canvas-wrap canvas { display: block; width: 100%; height: 100%; border-radius: 10px; touch-action: none; }
 
@@ -331,6 +332,19 @@
         <input type="range" id="in-Upct" min="10" max="110" step="1" value="100">
       </label>
       <div class="readout">Сейчас: <b id="ro-U">380 В</b> линейное · <b id="ro-Uph">219 В</b> фазное · <b id="ro-n0">1500</b> об/мин синхронная</div>
+    </div>
+
+    <div class="panel">
+      <h2>Номинальные данные (паспорт)</h2>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Мощность на валу Pном, кВт</span><output class="val" id="out-Pnom">2,20</output></div>
+        <input type="range" id="in-Pnom" min="0.2" max="30" step="0.1" value="2.2">
+      </label>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Частота вращения nном, об/мин</span><output class="val" id="out-nnom">1450</output></div>
+        <input type="range" id="in-nnom" min="200" max="3000" step="10" value="1450">
+      </label>
+      <div class="readout">Mном = 9550 · Pном / nном = <b id="ro-Mnom">14,5 Н·м</b></div>
     </div>
 
     <div class="panel">
@@ -449,6 +463,7 @@
   const DEFAULTS = {
     f: 50, mode: 'uf', Upct: 100, p: 2,
     r1: 2.0, r2: 1.8, x1: 4.2, x2: 5.2, xm: 140, rm: 2400,
+    Pnom: 2.2, nnom: 1450,
     loadType: 'const', Mc: 12
   };
   let state = Object.assign({}, DEFAULTS);
@@ -581,7 +596,19 @@
       }
     }
 
-    return { w0: syn, U1, Uph: U1 / Math.sqrt(3), motorPts, sPts, noLoad, start, crit, op, sOp, loadM };
+    // номинальный момент по паспорту и номинальная точка на модели
+    const Mnom = (st.Pnom > 0 && st.nnom > 0) ? 9550 * st.Pnom / st.nnom : 0;
+    let nom = null;
+    if (Mnom > 0 && Mnom <= crit.M) {
+      let a = 0, b = crit.s;
+      for (let k = 0; k < 44; k++) {
+        const m = (a + b) / 2;
+        if (calcPoint(st, m).M < Mnom) a = m; else b = m;
+      }
+      nom = calcPoint(st, (a + b) / 2);
+    }
+
+    return { w0: syn, U1, Uph: U1 / Math.sqrt(3), motorPts, sPts, noLoad, start, crit, op, sOp, loadM, Mnom, nom };
   }
 
   // ---------- построение данных графиков ----------
@@ -628,7 +655,7 @@
 
   function buildChartData(comp) {
     const st = state;
-    const { w0, motorPts, sPts, crit, op, sOp, loadM, start } = comp;
+    const { w0, motorPts, sPts, crit, op, sOp, loadM, start, Mnom, nom } = comp;
     const res = {};
 
     const opTip = op
@@ -636,6 +663,9 @@
       : '';
     const critTip = 'sкр = ' + fmt(crit.s * 100, 1) + ' %, Mmax = ' + fmt(crit.M, 2) + ' Н·м, ω = ' + fmt(crit.w, 1) + ' рад/с';
     const startTip = 'Mпуск = ' + fmt(start.M, 2) + ' Н·м, Iпуск = ' + fmt(start.I1, 2) + ' А';
+    const nomTip = nom
+      ? 'Mном = ' + fmt(Mnom, 2) + ' Н·м, s = ' + fmt(nom.s * 100, 2) + ' %, n = ' + fmt(nom.w * 30 / Math.PI, 0) + ' об/мин, I₁ = ' + fmt(nom.I1, 2) + ' А'
+      : 'Mном = ' + fmt(Mnom, 2) + ' Н·м (больше Mmax)';
 
     // 1. Механическая характеристика ω(M)
     {
@@ -649,6 +679,7 @@
       const markers = [];
       if (op) markers.push({ x: op.M, y: op.w, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
       markers.push({ x: crit.M, y: crit.w, color: C.red, shape: 'diamond', text: 'Mmax', label: 'Критическая точка', tip: () => critTip });
+      if (nom) markers.push({ x: nom.M, y: nom.w, color: C.green, shape: 'triangle', text: 'Mном', label: 'Номинальная точка', tip: () => nomTip });
       markers.push({ x: start.M, y: 0, color: C.violet, shape: 'square', label: 'Пуск (s = 1)', tip: () => startTip });
       res.mx = {
         series: [
@@ -665,6 +696,7 @@
       const markers = [];
       if (op) markers.push({ x: op.I1, y: op.w, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
       markers.push({ x: crit.I1, y: crit.w, color: C.red, shape: 'diamond', text: 'sкр', label: 'Критическая точка', tip: () => critTip });
+      if (nom) markers.push({ x: nom.I1, y: nom.w, color: C.green, shape: 'triangle', text: 'Mном', label: 'Номинальная точка', tip: () => nomTip });
       markers.push({ x: start.I1, y: 0, color: C.violet, shape: 'square', label: 'Пуск (s = 1)', tip: () => startTip });
       res.emx = {
         series: [{ name: 'ω(I₁)', color: C.blue, width: 2.4, points: pts, snap: true, tip: (x, y) => 'I₁ = ' + fmt(x, 2) + ' А, ω = ' + fmt(y, 1) + ' рад/с (n = ' + fmt(y * 30 / Math.PI, 0) + ' об/мин)' }],
@@ -678,6 +710,7 @@
       const markers = [];
       if (op) markers.push({ x: op.s, y: op.M, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
       markers.push({ x: crit.s, y: crit.M, color: C.red, shape: 'diamond', text: 'sкр', label: 'Критическая точка', tip: () => critTip });
+      if (nom) markers.push({ x: nom.s, y: nom.M, color: C.green, shape: 'triangle', text: 'Mном', label: 'Номинальная точка', tip: () => nomTip });
       const vlines = [];
       if (op) vlines.push({ x: op.s, color: C.dark, text: 's раб.' });
       res.ms = {
@@ -698,6 +731,7 @@
       const markers = [];
       if (op) markers.push({ x: op.M, y: op.s * 100, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
       markers.push({ x: crit.M, y: crit.s * 100, color: C.red, shape: 'diamond', text: 'sкр', label: 'Критическая точка', tip: () => critTip });
+      if (nom) markers.push({ x: nom.M, y: nom.s * 100, color: C.green, shape: 'triangle', text: 'Mном', label: 'Номинальная точка', tip: () => nomTip });
       res.sm = {
         series: [{ name: 's(M)', color: C.orange, width: 2.4, points: stable, snap: true, tip: (x, y) => 'M = ' + fmt(x, 2) + ' Н·м, s = ' + fmt(y, 2) + ' %' }],
         markers
@@ -713,6 +747,7 @@
         markers.push({ x: op.s, y: op.I1, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
         markers.push({ x: op.s, y: op.I2, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
       }
+      if (nom) markers.push({ x: nom.s, y: nom.I1, color: C.green, shape: 'triangle', label: 'Номинальная точка', tip: () => nomTip });
       const vlines = [];
       if (op) vlines.push({ x: op.s, color: C.dark, text: 's раб.' });
       res.is = {
@@ -733,6 +768,7 @@
         markers.push({ x: op.s, y: Math.max(0, op.eta * 100), color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
         markers.push({ x: op.s, y: op.cosfi * 100, color: C.dark, shape: 'circle', label: 'Рабочая точка', tip: () => opTip });
       }
+      if (nom) markers.push({ x: nom.s, y: Math.max(0, nom.eta * 100), color: C.green, shape: 'triangle', label: 'Номинальная точка', tip: () => nomTip });
       const vlines = [];
       if (op) vlines.push({ x: op.s, color: C.dark, text: 's раб.' });
       res.eta = {
@@ -918,7 +954,8 @@
       legend: [
         { label: 'M(ω) — двигатель', type: 'line', color: 'red' }, { label: 'Mс(ω) — нагрузка', type: 'dash', color: 'teal' },
         { label: 'Рабочая точка', type: 'dot', color: 'dark' }, { label: 'Mmax (sкр)', type: 'diamond', color: 'red' },
-        { label: 'Пуск (s = 1)', type: 'square', color: 'violet' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
+        { label: 'Пуск (s = 1)', type: 'square', color: 'violet' }, { label: 'Mном', type: 'triangle', color: 'green' },
+        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
@@ -927,7 +964,7 @@
       legend: [
         { label: 'I₁(ω) — статор', type: 'line', color: 'blue' }, { label: 'Рабочая точка', type: 'dot', color: 'dark' },
         { label: 'sкр', type: 'diamond', color: 'red' }, { label: 'Пуск (s = 1)', type: 'square', color: 'violet' },
-        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
+        { label: 'Mном', type: 'triangle', color: 'green' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
@@ -936,7 +973,7 @@
       legend: [
         { label: 'M(s)', type: 'line', color: 'red' }, { label: 'Рабочая точка', type: 'dot', color: 'dark' },
         { label: 'sкр', type: 'diamond', color: 'red' }, { label: 's раб.', type: 'vline', color: 'dark' },
-        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
+        { label: 'Mном', type: 'triangle', color: 'green' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
@@ -944,7 +981,8 @@
       xLabel: 'Момент M, Н·м', yLabel: 'Скольжение s, %', xZero: true, yZero: true, xFixed: null, yFixed: null, ref: true,
       legend: [
         { label: 's(M)', type: 'line', color: 'orange' }, { label: 'Рабочая точка', type: 'dot', color: 'dark' },
-        { label: 'sкр', type: 'diamond', color: 'red' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
+        { label: 'sкр', type: 'diamond', color: 'red' }, { label: 'Mном', type: 'triangle', color: 'green' },
+        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
@@ -953,7 +991,7 @@
       legend: [
         { label: 'I₁(s) — статор', type: 'line', color: 'blue' }, { label: 'I₂′(s) — ротор', type: 'line', color: 'orange' },
         { label: 'Рабочая точка', type: 'dot', color: 'dark' }, { label: 's раб.', type: 'vline', color: 'dark' },
-        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
+        { label: 'Mном', type: 'triangle', color: 'green' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
@@ -962,7 +1000,7 @@
       legend: [
         { label: 'η(s)', type: 'line', color: 'green' }, { label: 'cos φ(s) · 100', type: 'line', color: 'violet' },
         { label: 'Рабочая точка', type: 'dot', color: 'dark' }, { label: 's раб.', type: 'vline', color: 'dark' },
-        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
+        { label: 'Mном', type: 'triangle', color: 'green' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
@@ -1068,7 +1106,7 @@
     container.innerHTML = def.legend.map(item => {
       const col = (item.color && item.color.charAt(0) === '#') ? item.color : (C[item.color] || '#888');
       let sw = '';
-      if (item.type === 'dot' || item.type === 'square' || item.type === 'diamond') sw = '<span class="sw ' + item.type + '" style="background:' + col + '"></span>';
+      if (item.type === 'dot' || item.type === 'square' || item.type === 'diamond' || item.type === 'triangle') sw = '<span class="sw ' + item.type + '" style="background:' + col + '"></span>';
       else if (item.type === 'vline') sw = '<span class="sw vline" style="border-left-color:' + col + '"></span>';
       else sw = '<span class="sw ' + item.type + '" style="border-top-color:' + col + '"></span>';
       return '<span class="lg">' + sw + '<span>' + item.label + '</span></span>';
@@ -1256,6 +1294,11 @@
         ctx.closePath();
       } else if (mk.shape === 'square') {
         ctx.rect(x - size, y - size, size * 2, size * 2);
+      } else if (mk.shape === 'triangle') {
+        ctx.moveTo(x, y - size - 1.5);
+        ctx.lineTo(x + size + 1.5, y + size);
+        ctx.lineTo(x - size - 1.5, y + size);
+        ctx.closePath();
       } else {
         ctx.arc(x, y, size, 0, Math.PI * 2);
       }
@@ -1346,7 +1389,7 @@
 
   function updateSummary(comp) {
     const st = state;
-    const { op, crit, start, noLoad, U1, Uph, w0 } = comp;
+    const { op, crit, start, noLoad, U1, Uph, w0, Mnom, nom } = comp;
     const warn = $('warn');
     if (!op) {
       warn.className = 'warn show';
@@ -1362,6 +1405,7 @@
       k.push(kpi('Скорость n', fmt(n, 0), 'об/мин'));
       k.push(kpi('Скорость ω', fmt(op.w, 1), 'рад/с'));
       k.push(kpi('Момент M', fmt(op.M, 2), 'Н·м'));
+      k.push(kpi('M / Mном', fmt(Mnom > 0 ? op.M / Mnom : 0, 2), ''));
       k.push(kpi('Ток статора I₁', fmt(op.I1, 2), 'А'));
       k.push(kpi('Ток ротора I₂′', fmt(op.I2, 2), 'А'));
       k.push(kpi('cos φ', fmt(op.cosfi, 3), ''));
@@ -1373,7 +1417,7 @@
       k.push(kpi('ΔPст', fmt(op.Pcore / 1000, 3), 'кВт'));
       k.push(kpi('ΔPэл2', fmt(op.Pcu2 / 1000, 3), 'кВт'));
     } else {
-      ['Скольжение s', 'Скорость n', 'Скорость ω', 'Момент M', 'Ток статора I₁', 'Ток ротора I₂′', 'cos φ', 'КПД η', 'Мощность P₁', 'Мощность P₂', 'Pэм', 'ΔPэл1', 'ΔPст', 'ΔPэл2']
+      ['Скольжение s', 'Скорость n', 'Скорость ω', 'Момент M', 'M / Mном', 'Ток статора I₁', 'Ток ротора I₂′', 'cos φ', 'КПД η', 'Мощность P₁', 'Мощность P₂', 'Pэм', 'ΔPэл1', 'ΔPст', 'ΔPэл2']
         .forEach(nm => k.push(kpi(nm, '—', '')));
     }
     $('kpis').innerHTML = k.join('');
@@ -1382,6 +1426,7 @@
       '<span>U₁ = <b>' + fmt(U1, 0) + ' В</b> (Uф = ' + fmt(Uph, 0) + ' В)</span>' +
       '<span class="sep">·</span><span>f₁ = <b>' + fmt(st.f, st.f % 1 ? 1 : 0) + ' Гц</b></span>' +
       '<span class="sep">·</span><span>n₀ = <b>' + fmt(w0 * 30 / Math.PI, 0) + ' об/мин</b></span>' +
+      '<span class="sep">·</span><span>Mном = <b>' + fmt(Mnom, 2) + ' Н·м</b>' + (nom ? (' (sном = ' + fmt(nom.s * 100, 1) + ' %, n = ' + fmt(nom.w * 30 / Math.PI, 0) + ' об/мин)') : ' (Mном > Mmax)') + '</span>' +
       '<span class="sep">·</span><span>Mmax = <b>' + fmt(crit.M, 2) + ' Н·м</b></span>' +
       '<span class="sep">·</span><span>sкр = <b>' + fmt(crit.s * 100, 1) + ' %</b></span>' +
       '<span class="sep">·</span><span>Mпуск = <b>' + fmt(start.M, 2) + ' Н·м</b></span>' +
@@ -1440,6 +1485,7 @@
   const inputs = {
     f: $('in-f'), mode: $('in-mode'), Upct: $('in-Upct'), p: $('in-p'),
     r1: $('in-r1'), r2: $('in-r2'), x1: $('in-x1'), x2: $('in-x2'), xm: $('in-xm'), rm: $('in-rm'),
+    Pnom: $('in-Pnom'), nnom: $('in-nnom'),
     loadType: $('in-loadType'), Mc: $('in-Mc')
   };
 
@@ -1481,6 +1527,10 @@
     $('out-x2').textContent = fmt(state.x2, 1);
     $('out-xm').textContent = fmt(state.xm, 0);
     $('out-rm').textContent = fmt(state.rm, 0);
+    $('out-Pnom').textContent = fmt(state.Pnom, 2);
+    $('out-nnom').textContent = fmt(state.nnom, 0);
+    const MnShow = (state.Pnom > 0 && state.nnom > 0) ? 9550 * state.Pnom / state.nnom : 0;
+    $('ro-Mnom').textContent = fmt(MnShow, 1) + ' Н·м';
     $('out-Mc').textContent = fmt(state.Mc, 1);
     $('ro-U').textContent = fmt(U1, 0) + ' В';
     $('ro-Uph').textContent = fmt(U1 / Math.sqrt(3), 0) + ' В';
@@ -1509,6 +1559,8 @@
     inputs.x2.value = state.x2;
     inputs.xm.value = state.xm;
     inputs.rm.value = state.rm;
+    inputs.Pnom.value = state.Pnom;
+    inputs.nnom.value = state.nnom;
     inputs.loadType.value = state.loadType;
     inputs.Mc.value = state.Mc;
   }
@@ -1524,6 +1576,8 @@
     state.x2 = parseFloat(inputs.x2.value);
     state.xm = parseFloat(inputs.xm.value);
     state.rm = parseFloat(inputs.rm.value);
+    state.Pnom = parseFloat(inputs.Pnom.value);
+    state.nnom = parseFloat(inputs.nnom.value);
     state.loadType = inputs.loadType.value;
     state.Mc = parseFloat(inputs.Mc.value);
     renderReadouts();
