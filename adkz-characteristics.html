@@ -1,20 +1,107 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>АДКЗ — интерактивные характеристики</title>
 <style>
   :root {
+    color-scheme: light;
     --bg: #DCD6D0;
     --ink: #1D2A38;
     --muted: #5d6b7c;
+    --soft: #3f5268;
+    --label: #31445a;
     --panel: #F7F4EF;
     --card: #FCFAF7;
-    --plot: #F4F0E9;
     --line: rgba(29, 42, 56, .13);
+    --rule: rgba(29, 42, 56, .24);
     --accent: #0C3860;
-    --blue: #1E6FBA;
+    --btn: #0C3860;
+    --btn-hover: #124775;
+    --btn-ink: #ffffff;
+    --field: #ffffff;
+    --field-hover: #f0ebe4;
+    --soft-panel: rgba(255, 255, 255, .5);
+    --code-bg: rgba(255, 255, 255, .65);
+    --bar-bg: #e9e3db;
+    --bar-text: #ffffff;
+    --shadow: 0 2px 10px rgba(29, 42, 56, .04);
+    --shadow-sm: 0 1px 5px rgba(29, 42, 56, .035);
+    --warn-bg: #FBEAE7;
+    --warn-border: rgba(201, 76, 76, .35);
+    --warn-ink: #7c2a22;
+    --focus: rgba(30, 111, 186, .45);
+    --c-red: #C94C4C;
+    --c-blue: #1E6FBA;
+    --c-teal: #2A9D8F;
+    --c-orange: #C66428;
+    --c-green: #298D49;
+    --c-violet: #685E9D;
+    --c-ochre: #B8860B;
+    --c-dark: #1D2A38;
+    --c-pink: #E54182;
+    --c-gray: #6B7280;
+    --c-ref: #6B7280;
+    --plot: #F4F0E9;
+    --grid: rgba(29, 42, 56, .085);
+    --tick: #5d6b7c;
+    --axis-title: #41546a;
+    --plot-border: rgba(29, 42, 56, .28);
+    --zero-line: rgba(29, 42, 56, .42);
+    --marker-stroke: #ffffff;
+    --tooltip-bg: #1D2A38;
+    --tooltip-ink: #ffffff;
+    --tooltip-val: #d7e0ea;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0F141A;
+    --ink: #E8E4DE;
+    --muted: #92A1B1;
+    --soft: #B6C3D0;
+    --label: #CDD6E0;
+    --panel: #18202A;
+    --card: #1B232D;
+    --line: rgba(255, 255, 255, .09);
+    --rule: rgba(255, 255, 255, .17);
+    --accent: #8CC5FF;
+    --btn: #2E76C2;
+    --btn-hover: #3A85D6;
+    --btn-ink: #ffffff;
+    --field: #222C37;
+    --field-hover: #2C3846;
+    --soft-panel: rgba(255, 255, 255, .045);
+    --code-bg: rgba(255, 255, 255, .09);
+    --bar-bg: #2A343F;
+    --bar-text: #0F141A;
+    --shadow: 0 2px 12px rgba(0, 0, 0, .28);
+    --shadow-sm: 0 1px 6px rgba(0, 0, 0, .22);
+    --warn-bg: #3B201D;
+    --warn-border: rgba(255, 130, 120, .38);
+    --warn-ink: #FFC7C0;
+    --focus: rgba(140, 197, 255, .5);
+    --c-red: #FF6B6B;
+    --c-blue: #4DA3FF;
+    --c-teal: #2EC4B6;
+    --c-orange: #FF9F5A;
+    --c-green: #4CD97B;
+    --c-violet: #A99BF0;
+    --c-ochre: #E3B341;
+    --c-dark: #F2F0EB;
+    --c-pink: #FF6FB5;
+    --c-gray: #9CA3AF;
+    --c-ref: #9CA3AF;
+    --plot: #141A21;
+    --grid: rgba(255, 255, 255, .075);
+    --tick: #93A1B0;
+    --axis-title: #C8D2DD;
+    --plot-border: rgba(255, 255, 255, .22);
+    --zero-line: rgba(255, 255, 255, .38);
+    --marker-stroke: #141A21;
+    --tooltip-bg: #080C11;
+    --tooltip-ink: #F2F5F8;
+    --tooltip-val: #C7D3E0;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -23,12 +110,21 @@
     background: var(--bg);
     color: var(--ink);
     font: 14px/1.45 "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    transition: background-color .18s ease, color .18s ease;
   }
-  .top { max-width: 1580px; margin: 0 auto; padding: 22px 20px 4px; }
+  .top { max-width: 1580px; margin: 0 auto; padding: 22px 20px 0; }
+  .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .top-text { min-width: 0; }
   .top h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.02em; color: var(--accent); }
-  .top p { margin: 0; max-width: 1120px; color: #3f5268; }
+  .top p { margin: 0; max-width: 1120px; color: var(--soft); }
+  .theme-toggle {
+    flex: none; white-space: nowrap; border-radius: 999px; padding: 8px 14px;
+    background: var(--field); color: var(--ink); border: 1px solid var(--line);
+  }
+  .theme-toggle:hover { background: var(--field-hover); }
+  .top-rule { border: 0; border-top: 1px solid var(--rule); margin: 14px 0 0; height: 0; }
   .layout {
-    max-width: 1580px; margin: 0 auto; padding: 14px 20px 44px;
+    max-width: 1580px; margin: 0 auto; padding: 16px 20px 44px;
     display: grid; grid-template-columns: 352px minmax(0, 1fr); gap: 16px; align-items: start;
   }
   .sidebar {
@@ -37,46 +133,47 @@
   }
   .panel {
     background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-    padding: 13px 14px 11px; box-shadow: 0 2px 10px rgba(29, 42, 56, .04);
+    padding: 13px 14px 11px; box-shadow: var(--shadow);
   }
   .panel h2 {
     margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
-    color: #5a6a7d; font-weight: 700;
+    color: var(--muted); font-weight: 700;
   }
   .ctl { display: block; margin: 0 0 9px; }
   .ctl:last-child { margin-bottom: 2px; }
   .ctl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 2px; }
-  .ctl-name { font-size: 13px; color: #31445a; }
-  .ctl-name small { color: #7a8796; font-size: 11.5px; }
+  .ctl-name { font-size: 13px; color: var(--label); }
+  .ctl-name small { color: var(--muted); font-size: 11.5px; }
   .val { font: 600 13px ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--accent); white-space: nowrap; }
-  input[type=range] { width: 100%; height: 20px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+  input[type=range] { width: 100%; height: 20px; margin: 0; accent-color: var(--c-blue); cursor: pointer; }
   input[type=range]:disabled { cursor: not-allowed; }
   .ctl.disabled { opacity: .48; }
   select {
     width: 100%; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--line);
-    background: #fff; color: var(--ink); font: inherit; outline: none;
+    background: var(--field); color: var(--ink); font: inherit; outline: none;
   }
-  select:focus, input[type=range]:focus-visible { outline: 2px solid rgba(30, 111, 186, .45); outline-offset: 2px; }
+  select:focus, input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .readout {
-    margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.6);
-    border: 1px dashed rgba(29,42,56,.16); font-size: 12.5px; color: #3f5268;
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--soft-panel);
+    border: 1px dashed var(--line); font-size: 12.5px; color: var(--soft);
   }
   .readout b { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; }
   button {
     font: 600 13px "Segoe UI", sans-serif; border-radius: 10px; padding: 8px 12px; cursor: pointer;
-    border: 1px solid rgba(29,42,56,.18); background: #fff; color: var(--ink); transition: .12s ease;
+    border: 1px solid var(--line); background: var(--field); color: var(--ink); transition: .12s ease;
   }
-  button:hover { background: #f0ebe4; transform: translateY(-1px); }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  button.primary:hover { background: #124775; }
+  button:hover { background: var(--field-hover); transform: translateY(-1px); }
+  button.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+  button.primary:hover { background: var(--btn-hover); }
   button.ghost { background: transparent; }
-  .ref-info { margin-top: 8px; font-size: 12px; color: #5a6a7d; line-height: 1.4; }
-  .ref-info.active { color: #0C3860; }
-  .formula { font-size: 12px; color: #4a5a6e; line-height: 1.5; }
+  button.ghost:hover { background: var(--field-hover); }
+  .ref-info { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .ref-info.active { color: var(--accent); }
+  .formula { font-size: 12px; color: var(--soft); line-height: 1.5; }
   .formula code {
-    font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; color: #1D2A38;
-    background: rgba(255,255,255,.65); padding: 1px 4px; border-radius: 5px; white-space: nowrap;
+    font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink);
+    background: var(--code-bg); padding: 1px 4px; border-radius: 5px; white-space: nowrap;
   }
   .formula p { margin: 0 0 6px; }
   .formula p:last-child { margin-bottom: 0; }
@@ -84,7 +181,7 @@
   main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
   .warn {
     display: none; padding: 11px 14px; border-radius: 12px; font-size: 13.5px;
-    background: #FBEAE7; border: 1px solid rgba(201, 76, 76, .35); color: #7c2a22;
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink);
   }
   .warn.show { display: block; }
   .kpis {
@@ -92,27 +189,27 @@
   }
   .kpi {
     background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 8px 11px 9px;
-    box-shadow: 0 1px 5px rgba(29,42,56,.035);
+    box-shadow: var(--shadow-sm);
   }
-  .kpi .k { font-size: 11px; color: #67768a; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .k { font-size: 11px; color: var(--muted); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kpi .v { font: 700 19px/1.25 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--accent); margin-top: 1px; }
-  .kpi .v small { font: 600 11px ui-monospace, Consolas, monospace; color: #5a6a7d; margin-left: 3px; }
+  .kpi .v small { font: 600 11px ui-monospace, Consolas, monospace; color: var(--muted); margin-left: 3px; }
   .limits {
     display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline;
-    background: rgba(255,255,255,.36); border: 1px solid var(--line); border-radius: 13px;
-    padding: 8px 13px; font-size: 12.5px; color: #3f5268;
+    background: var(--soft-panel); border: 1px solid var(--line); border-radius: 13px;
+    padding: 8px 13px; font-size: 12.5px; color: var(--soft);
   }
   .limits b { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
-  .limits .sep { color: #9aa4b0; }
+  .limits .sep { color: var(--muted); opacity: .6; }
 
   .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
   .chart-card {
     background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 6px;
-    box-shadow: 0 2px 10px rgba(29,42,56,.04); min-width: 0;
+    box-shadow: var(--shadow); min-width: 0;
   }
   .chart-card h3 { margin: 0; font-size: 15.5px; color: var(--ink); letter-spacing: -.01em; }
-  .chart-card .sub { margin: 2px 0 7px; font-size: 12px; color: #68778a; min-height: 17px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 3px 13px; margin: 0 0 4px; font-size: 11.5px; color: #485a6e; min-height: 16px; }
+  .chart-card .sub { margin: 2px 0 7px; font-size: 12px; color: var(--muted); min-height: 17px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 3px 13px; margin: 0 0 4px; font-size: 11.5px; color: var(--soft); min-height: 16px; }
   .lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
   .sw { display: inline-block; flex: none; }
   .sw.line, .sw.dash { width: 19px; height: 0; border-top: 2.5px solid; }
@@ -124,27 +221,29 @@
   .canvas-wrap { position: relative; width: 100%; height: 292px; }
   .canvas-wrap canvas { display: block; width: 100%; height: 100%; border-radius: 10px; touch-action: none; }
 
-  .energy { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px 13px; box-shadow: 0 2px 10px rgba(29,42,56,.04); }
+  .energy { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px 13px; box-shadow: var(--shadow); }
   .energy h2 { margin: 0 0 3px; font-size: 16px; color: var(--ink); }
-  .energy .sub { margin: 0 0 11px; font-size: 12.5px; color: #68778a; }
-  .ebar { display: flex; height: 34px; border-radius: 9px; overflow: hidden; background: #e9e3db; border: 1px solid rgba(29,42,56,.12); }
-  .ebar > div { height: 100%; transition: width .18s ease; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11.5px; font-weight: 700; min-width: 0; overflow: hidden; white-space: nowrap; }
-  .elegend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 12.5px; color: #3f5268; }
+  .energy .sub { margin: 0 0 11px; font-size: 12.5px; color: var(--muted); }
+  .ebar { display: flex; height: 34px; border-radius: 9px; overflow: hidden; background: var(--bar-bg); border: 1px solid var(--line); }
+  .ebar > div { height: 100%; transition: width .18s ease; display: flex; align-items: center; justify-content: center; color: var(--bar-text); font-size: 11.5px; font-weight: 700; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .elegend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 12.5px; color: var(--soft); }
   .elegend .el { display: inline-flex; align-items: center; gap: 6px; }
   .elegend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
   .elegend b { font-family: ui-monospace, Consolas, monospace; color: var(--ink); }
-  .efoot { margin-top: 8px; font-size: 12px; color: #68778a; }
-  footer.note { color: #5a6a7d; font-size: 12.5px; line-height: 1.5; padding: 2px 2px 0; }
+  .efoot { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  footer.note { color: var(--muted); font-size: 12.5px; line-height: 1.5; padding: 2px 2px 0; }
   footer.note p { margin: 0 0 4px; }
+  footer.note code { font-family: ui-monospace, Consolas, monospace; color: var(--soft); }
 
   .tooltip {
     position: fixed; z-index: 100; pointer-events: none; opacity: 0; transition: opacity .08s ease;
-    max-width: 320px; background: #1D2A38; color: #fff; border-radius: 10px; padding: 8px 10px;
-    font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    max-width: 320px; background: var(--tooltip-bg); color: var(--tooltip-ink); border-radius: 10px; padding: 8px 10px;
+    font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    border: 1px solid rgba(255, 255, 255, .08);
   }
   .tooltip.show { opacity: 1; }
-  .tooltip b { color: #fff; font-size: 12.5px; }
-  .tooltip .tt-val { color: #d7e0ea; font-family: ui-monospace, Consolas, monospace; }
+  .tooltip b { color: var(--tooltip-ink); font-size: 12.5px; }
+  .tooltip .tt-val { color: var(--tooltip-val); font-family: ui-monospace, Consolas, monospace; }
 
   @media (max-width: 980px) {
     .layout { grid-template-columns: 1fr; }
@@ -152,8 +251,10 @@
     .charts { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .top { padding: 16px 12px 2px; }
+    .top { padding: 16px 12px 0; }
     .top h1 { font-size: 21px; }
+    .top-row { flex-wrap: wrap; gap: 10px; }
+    .top-rule { margin: 12px 4px 0; }
     .layout { padding: 10px 12px 30px; }
     .charts { grid-template-columns: minmax(0, 1fr); }
     .canvas-wrap { height: 260px; }
@@ -163,8 +264,14 @@
 </head>
 <body>
 <div class="top">
-  <h1>АДКЗ — интерактивные характеристики</h1>
-  <p>Виртуальный стенд: меняйте частоту и напряжение питания, число полюсов, сопротивления и реактивности схемы замещения, момент нагрузки — графики МХ, ЭМХ, скольжения, токов, КПД и мощностей перестраиваются сразу. Серым пунктиром по умолчанию показаны кривые при номинальных параметрах (f₁ = 50 Гц, U₁ = 380 В, исходная схема замещения); можно также запомнить как эталон любые текущие кривые.</p>
+  <div class="top-row">
+    <div class="top-text">
+      <h1>АДКЗ — интерактивные характеристики</h1>
+      <p>Виртуальный стенд: меняйте частоту и напряжение питания, число полюсов, сопротивления и реактивности схемы замещения, момент нагрузки — графики МХ, ЭМХ, скольжения, токов, КПД и мощностей перестраиваются сразу. Серым пунктиром по умолчанию показаны кривые при номинальных параметрах (f₁ = 50 Гц, U₁ = 380 В, исходная схема замещения); можно также запомнить как эталон любые текущие кривые.</p>
+    </div>
+    <button class="theme-toggle" id="btn-theme" type="button" aria-label="Переключить тему">☀ Светлая тема</button>
+  </div>
+  <hr class="top-rule">
 </div>
 
 <div class="layout">
@@ -285,6 +392,10 @@
 <script>
 (function () {
   'use strict';
+
+  let currentTheme = 'dark';
+  try { currentTheme = localStorage.getItem('adkz-theme') === 'light' ? 'light' : 'dark'; } catch (e) { currentTheme = 'dark'; }
+  document.documentElement.setAttribute('data-theme', currentTheme);
 
   const F_NOM = 50;
   const U_NOM = 380;
@@ -427,10 +538,18 @@
   }
 
   // ---------- построение данных графиков ----------
-  const C = {
-    red: '#C94C4C', blue: '#1E6FBA', teal: '#2A9D8F', orange: '#C66428', green: '#298D49',
-    violet: '#685E9D', ochre: '#B8860B', dark: '#1D2A38', pink: '#E54182', gray: '#6B7280'
-  };
+  function readCanvasPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const v = n => cs.getPropertyValue(n).trim();
+    return {
+      red: v('--c-red'), blue: v('--c-blue'), teal: v('--c-teal'), orange: v('--c-orange'), green: v('--c-green'),
+      violet: v('--c-violet'), ochre: v('--c-ochre'), dark: v('--c-dark'), pink: v('--c-pink'), gray: v('--c-gray'),
+      ref: v('--c-ref') || v('--c-gray'),
+      plot: v('--plot'), grid: v('--grid'), tick: v('--tick'), axisTitle: v('--axis-title'),
+      plotBorder: v('--plot-border'), zeroLine: v('--zero-line'), markerStroke: v('--marker-stroke')
+    };
+  }
+  let C = readCanvasPalette();
 
   function buildChartData(comp) {
     const st = state;
@@ -578,62 +697,62 @@
       id: 'mx', title: 'Механическая характеристика ω(M)', sub: 'Частота вращения от электромагнитного момента; пунктирная линия — нагрузка Mс(ω)',
       xLabel: 'Момент M, Н·м', yLabel: 'ω, рад/с', xZero: false, yZero: true, xMinZero: false, xFixed: null, yFixed: null, ref: true,
       legend: [
-        { label: 'M(ω) — двигатель', type: 'line', color: C.red }, { label: 'Mс(ω) — нагрузка', type: 'dash', color: C.teal },
-        { label: 'Рабочая точка', type: 'dot', color: C.dark }, { label: 'Mmax (sкр)', type: 'diamond', color: C.red },
-        { label: 'Пуск (s = 1)', type: 'square', color: C.violet }, { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+        { label: 'M(ω) — двигатель', type: 'line', color: 'red' }, { label: 'Mс(ω) — нагрузка', type: 'dash', color: 'teal' },
+        { label: 'Рабочая точка', type: 'dot', color: 'dark' }, { label: 'Mmax (sкр)', type: 'diamond', color: 'red' },
+        { label: 'Пуск (s = 1)', type: 'square', color: 'violet' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
       id: 'emx', title: 'Электромеханическая характеристика ω(I₁)', sub: 'Частота вращения от тока статора; отмечены рабочая и критическая точки',
       xLabel: 'Ток статора I₁, А', yLabel: 'ω, рад/с', xZero: true, yZero: true, xFixed: null, yFixed: null, ref: true,
       legend: [
-        { label: 'I₁(ω) — статор', type: 'line', color: C.blue }, { label: 'Рабочая точка', type: 'dot', color: C.dark },
-        { label: 'sкр', type: 'diamond', color: C.red }, { label: 'Пуск (s = 1)', type: 'square', color: C.violet },
-        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+        { label: 'I₁(ω) — статор', type: 'line', color: 'blue' }, { label: 'Рабочая точка', type: 'dot', color: 'dark' },
+        { label: 'sкр', type: 'diamond', color: 'red' }, { label: 'Пуск (s = 1)', type: 'square', color: 'violet' },
+        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
       id: 'ms', title: 'Момент от скольжения M(s)', sub: 'Полная характеристика в двигательном режиме: 0 ≤ s ≤ 1',
       xLabel: 'Скольжение s', yLabel: 'Момент M, Н·м', xZero: true, yZero: true, xFixed: [0, 1], yFixed: null, ref: true,
       legend: [
-        { label: 'M(s)', type: 'line', color: C.red }, { label: 'Рабочая точка', type: 'dot', color: C.dark },
-        { label: 'sкр', type: 'diamond', color: C.red }, { label: 's раб.', type: 'vline', color: C.dark },
-        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+        { label: 'M(s)', type: 'line', color: 'red' }, { label: 'Рабочая точка', type: 'dot', color: 'dark' },
+        { label: 'sкр', type: 'diamond', color: 'red' }, { label: 's раб.', type: 'vline', color: 'dark' },
+        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
       id: 'sm', title: 'Скольжение от момента s(M)', sub: 'Устойчивая ветвь 0 ≤ s ≤ sкр; по вертикали скольжение в процентах',
       xLabel: 'Момент M, Н·м', yLabel: 'Скольжение s, %', xZero: true, yZero: true, xFixed: null, yFixed: null, ref: true,
       legend: [
-        { label: 's(M)', type: 'line', color: C.orange }, { label: 'Рабочая точка', type: 'dot', color: C.dark },
-        { label: 'sкр', type: 'diamond', color: C.red }, { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+        { label: 's(M)', type: 'line', color: 'orange' }, { label: 'Рабочая точка', type: 'dot', color: 'dark' },
+        { label: 'sкр', type: 'diamond', color: 'red' }, { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
       id: 'is', title: 'Токи от скольжения I(s)', sub: 'Ток статора I₁ и приведённый ток ротора I₂′ в зависимости от скольжения',
       xLabel: 'Скольжение s', yLabel: 'Ток, А', xZero: true, yZero: true, xFixed: [0, 1], yFixed: null, ref: true,
       legend: [
-        { label: 'I₁(s) — статор', type: 'line', color: C.blue }, { label: 'I₂′(s) — ротор', type: 'line', color: C.orange },
-        { label: 'Рабочая точка', type: 'dot', color: C.dark }, { label: 's раб.', type: 'vline', color: C.dark },
-        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+        { label: 'I₁(s) — статор', type: 'line', color: 'blue' }, { label: 'I₂′(s) — ротор', type: 'line', color: 'orange' },
+        { label: 'Рабочая точка', type: 'dot', color: 'dark' }, { label: 's раб.', type: 'vline', color: 'dark' },
+        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
       id: 'eta', title: 'КПД и коэффициент мощности', sub: 'η(s) и cos φ(s) в двигательном режиме; значения по вертикали в процентах',
       xLabel: 'Скольжение s', yLabel: 'КПД, cos φ · 100, %', xZero: true, yZero: true, xFixed: [0, 1], yFixed: [0, 100], ref: true,
       legend: [
-        { label: 'η(s)', type: 'line', color: C.green }, { label: 'cos φ(s) · 100', type: 'line', color: C.violet },
-        { label: 'Рабочая точка', type: 'dot', color: C.dark }, { label: 's раб.', type: 'vline', color: C.dark },
-        { label: 'номинал (эталон)', type: 'dash', color: C.gray }
+        { label: 'η(s)', type: 'line', color: 'green' }, { label: 'cos φ(s) · 100', type: 'line', color: 'violet' },
+        { label: 'Рабочая точка', type: 'dot', color: 'dark' }, { label: 's раб.', type: 'vline', color: 'dark' },
+        { label: 'номинал (эталон)', type: 'dash', color: 'gray' }
       ]
     },
     {
       id: 'powers', title: 'Мощности от скольжения P(s)', sub: 'P₁ — потребляемая, Pэм — электромагнитная (через зазор), P₂ — механическая, ΔP∑ — суммарные потери',
       xLabel: 'Скольжение s', yLabel: 'Мощность, кВт', xZero: true, yZero: true, xFixed: [0, 1], yFixed: null, ref: false,
       legend: [
-        { label: 'P₁ — потребляемая', type: 'line', color: C.blue }, { label: 'Pэм — через зазор', type: 'line', color: C.orange },
-        { label: 'P₂ — механическая', type: 'line', color: C.green }, { label: 'ΔP∑ — потери', type: 'line', color: C.red },
-        { label: 's раб.', type: 'vline', color: C.dark }
+        { label: 'P₁ — потребляемая', type: 'line', color: 'blue' }, { label: 'Pэм — через зазор', type: 'line', color: 'orange' },
+        { label: 'P₂ — механическая', type: 'line', color: 'green' }, { label: 'ΔP∑ — потери', type: 'line', color: 'red' },
+        { label: 's раб.', type: 'vline', color: 'dark' }
       ]
     }
   ];
@@ -668,10 +787,11 @@
 
   function buildLegend(container, def) {
     container.innerHTML = def.legend.map(item => {
+      const col = (item.color && item.color.charAt(0) === '#') ? item.color : (C[item.color] || '#888');
       let sw = '';
-      if (item.type === 'dot' || item.type === 'square' || item.type === 'diamond') sw = '<span class="sw ' + item.type + '" style="background:' + item.color + '"></span>';
-      else if (item.type === 'vline') sw = '<span class="sw vline" style="border-left-color:' + item.color + '"></span>';
-      else sw = '<span class="sw ' + item.type + '" style="border-top-color:' + item.color + '"></span>';
+      if (item.type === 'dot' || item.type === 'square' || item.type === 'diamond') sw = '<span class="sw ' + item.type + '" style="background:' + col + '"></span>';
+      else if (item.type === 'vline') sw = '<span class="sw vline" style="border-left-color:' + col + '"></span>';
+      else sw = '<span class="sw ' + item.type + '" style="border-top-color:' + col + '"></span>';
       return '<span class="lg">' + sw + '<span>' + item.label + '</span></span>';
     }).join('');
   }
@@ -726,19 +846,36 @@
     const Y = v => m.t + ph - (v - sy.min) / (sy.max - sy.min) * ph;
 
     // фон области графика
-    ctx.fillStyle = '#F4F0E9';
+    ctx.fillStyle = C.plot;
     ctx.fillRect(m.l, m.t, pw, ph);
 
     // сетка
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(29, 42, 56, .085)';
+    ctx.strokeStyle = C.grid;
     ctx.beginPath();
     sx.ticks.forEach(v => { const x = Math.round(X(v)) + 0.5; ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); });
     sy.ticks.forEach(v => { const y = Math.round(Y(v)) + 0.5; ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); });
     ctx.stroke();
 
+    // линии нулевых координат (x = 0 и y = 0) — чуть жирнее обычной сетки
+    ctx.strokeStyle = C.zeroLine;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (sx.min <= 0 && sx.max >= 0) {
+      const x0 = Math.round(X(0)) + 0.5;
+      ctx.moveTo(x0, m.t);
+      ctx.lineTo(x0, m.t + ph);
+    }
+    if (sy.min <= 0 && sy.max >= 0) {
+      const y0 = Math.round(Y(0)) + 0.5;
+      ctx.moveTo(m.l, y0);
+      ctx.lineTo(m.l + pw, y0);
+    }
+    ctx.stroke();
+    ctx.lineWidth = 1;
+
     // подписи осей
-    ctx.fillStyle = '#5d6b7c';
+    ctx.fillStyle = C.tick;
     ctx.font = '11px "Segoe UI", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     const fx = tickFmt(sx.step), fy = tickFmt(sy.step);
@@ -747,7 +884,7 @@
     sy.ticks.forEach(v => { if (v >= sy.min - 1e-9 && v <= sy.max + 1e-9) ctx.fillText(fy(v), m.l - 8, Y(v)); });
 
     // названия осей
-    ctx.fillStyle = '#41546a';
+    ctx.fillStyle = C.axisTitle;
     ctx.font = '600 11.5px "Segoe UI", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     ctx.fillText(def.xLabel, m.l + pw / 2, H - 5);
@@ -758,8 +895,8 @@
     ctx.fillText(def.yLabel, 0, 0);
     ctx.restore();
 
-    //рамка области
-    ctx.strokeStyle = 'rgba(29, 42, 56, .28)';
+    // рамка области
+    ctx.strokeStyle = C.plotBorder;
     ctx.lineWidth = 1;
     ctx.strokeRect(m.l + 0.5, m.t + 0.5, pw - 1, ph - 1);
 
@@ -771,7 +908,7 @@
       if (!Number.isFinite(vl.x) || vl.x < sx.min || vl.x > sx.max) return;
       clipPath();
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = vl.color || '#1D2A38';
+      ctx.strokeStyle = vl.color || C.dark;
       ctx.globalAlpha = 0.5;
       ctx.lineWidth = 1.3;
       ctx.beginPath();
@@ -780,7 +917,7 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.globalAlpha = 0.9;
-      ctx.fillStyle = vl.color || '#1D2A38';
+      ctx.fillStyle = vl.color || C.dark;
       ctx.font = '600 10.5px "Segoe UI", sans-serif';
       ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       const tx = Math.min(X(vl.x) + 4, m.l + pw - 44);
@@ -803,12 +940,12 @@
           if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
         }
         if (isRef) {
-          ctx.strokeStyle = C.gray;
-          ctx.globalAlpha = 0.55;
+          ctx.strokeStyle = C.ref || C.gray;
+          ctx.globalAlpha = 0.6;
           ctx.lineWidth = 1.5;
           ctx.setLineDash([5, 4]);
         } else {
-          ctx.strokeStyle = s.color || '#333';
+          ctx.strokeStyle = s.color || C.dark;
           ctx.globalAlpha = 1;
           ctx.lineWidth = s.width || 2.2;
           ctx.setLineDash(s.dash || []);
@@ -831,7 +968,7 @@
       ctx.save();
       ctx.lineJoin = 'round';
       ctx.fillStyle = mk.color || C.dark;
-      ctx.strokeStyle = '#fff';
+      ctx.strokeStyle = C.markerStroke || C.plot;
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       if (mk.shape === 'diamond') {
@@ -890,9 +1027,10 @@
         '<div class="legend"></div>' +
         '<div class="canvas-wrap"><canvas aria-label="' + def.title + '"></canvas></div>';
       box.appendChild(card);
-      buildLegend(card.querySelector('.legend'), def);
+      const legendEl = card.querySelector('.legend');
+      buildLegend(legendEl, def);
       const canvas = card.querySelector('canvas');
-      const ch = { id: def.id, def, canvas, ctx: canvas.getContext('2d'), data: null, hoverables: [] };
+      const ch = { id: def.id, def, canvas, ctx: canvas.getContext('2d'), data: null, hoverables: [], legendEl };
       let hoverRaf = null;
       const hideTip = () => { tooltipEl.classList.remove('show'); };
       canvas.addEventListener('pointermove', e => {
@@ -1165,6 +1303,19 @@
     }
   }
 
+  // ---------- тема ----------
+  const btnTheme = $('btn-theme');
+  function applyTheme(theme, persist) {
+    currentTheme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    C = readCanvasPalette();
+    btnTheme.textContent = currentTheme === 'dark' ? '☀ Светлая тема' : '🌙 Тёмная тема';
+    if (persist) { try { localStorage.setItem('adkz-theme', currentTheme); } catch (e) {} }
+    charts.forEach(ch => buildLegend(ch.legendEl, ch.def));
+    updateAll();
+  }
+  btnTheme.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true));
+
   // ---------- запуск ----------
   let resizeTimer = null;
   window.addEventListener('resize', () => {
@@ -1178,6 +1329,7 @@
   reference = makeSnapshot(DEFAULTS);
   reference.nominal = true;
   updateRefInfo();
+  btnTheme.textContent = currentTheme === 'dark' ? '☀ Светлая тема' : '🌙 Тёмная тема';
   updateAll();
 })();
 </script>
