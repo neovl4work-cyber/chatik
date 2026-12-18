@@ -310,6 +310,21 @@
   .chart-card.related { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), var(--shadow); }
   .energy.related { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), var(--shadow); }
   @media (max-width: 760px) { .lab-cols { grid-template-columns: 1fr; } }
+
+  .lab-more { margin-top: 11px; border-top: 1px dashed var(--line); padding-top: 9px; }
+  .lab-more summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--accent); list-style: none; display: flex; align-items: center; gap: 8px; user-select: none; }
+  .lab-more summary::-webkit-details-marker { display: none; }
+  .lab-more summary::before { content: '▸'; display: inline-block; transition: transform .15s ease; color: var(--muted); font-size: 12px; }
+  .lab-more[open] summary::before { transform: rotate(90deg); }
+  .lab-more summary:hover { text-decoration: underline; }
+  .lab-more-body { margin-top: 9px; font-size: 13px; color: var(--soft); line-height: 1.55; }
+  .lab-more-body h5 { margin: 10px 0 4px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .lab-more-body h5:first-child { margin-top: 0; }
+  .lab-more-body ul, .lab-more-body ol { margin: 0 0 6px; padding-left: 18px; }
+  .lab-more-body li { margin-bottom: 3px; }
+  .lab-more-body p { margin: 0 0 6px; }
+  .lab-more-body code { font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--code-bg); padding: 1px 4px; border-radius: 5px; color: var(--ink); }
+  .lab-more-body pre { margin: 5px 0 8px; padding: 9px 11px; border-radius: 10px; background: var(--plot); border: 1px solid var(--line); color: var(--ink); font: 12px/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -347,16 +362,21 @@
     </div>
 
     <div class="panel">
-      <h2>Номинальные данные (паспорт)</h2>
+      <h2>Пресет двигателя и номинальные данные</h2>
+      <label class="ctl">
+        <div class="ctl-top"><span class="ctl-name">Пресет (АИР и базовый)</span></div>
+        <select id="in-preset"></select>
+      </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name">Мощность на валу Pном, кВт</span><output class="val" id="out-Pnom">2,20</output></div>
-        <input type="range" id="in-Pnom" min="0.2" max="30" step="0.1" value="2.2">
+        <input type="range" id="in-Pnom" min="0.05" max="30" step="0.05" value="2.2">
       </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name">Частота вращения nном, об/мин</span><output class="val" id="out-nnom">1450</output></div>
         <input type="range" id="in-nnom" min="200" max="3000" step="10" value="1450">
       </label>
       <div class="readout">Mном = 9550 · Pном / nном = <b id="ro-Mnom">14,5 Н·м</b></div>
+      <div class="readout" style="margin-top:6px">Пресеты задают типовые паспортные данные и приближённые параметры Т-образной схемы замещения; точные значения — по шильдику и опытам х.х./к.з.</div>
     </div>
 
     <div class="panel">
@@ -372,27 +392,27 @@
       </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name">R₁ — сопротивление статора, Ом</span><output class="val" id="out-r1">2,00</output></div>
-        <input type="range" id="in-r1" min="0.2" max="8" step="0.05" value="2">
+        <input type="range" id="in-r1" min="0.2" max="12" step="0.05" value="2">
       </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name" title="Приведённое к статору активное сопротивление ротора">R₂′ — сопротивление ротора, Ом</span><output class="val" id="out-r2">1,80</output></div>
-        <input type="range" id="in-r2" min="0.2" max="8" step="0.05" value="1.8">
+        <input type="range" id="in-r2" min="0.2" max="20" step="0.05" value="1.8">
       </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name">X₁ — реактивность статора, Ом</span><output class="val" id="out-x1">4,2</output></div>
-        <input type="range" id="in-x1" min="0.5" max="20" step="0.1" value="4.2">
+        <input type="range" id="in-x1" min="0.5" max="40" step="0.1" value="4.2">
       </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name" title="Приведённое к статору индуктивное сопротивление ротора">X₂′ — реактивность ротора, Ом</span><output class="val" id="out-x2">5,2</output></div>
-        <input type="range" id="in-x2" min="0.5" max="20" step="0.1" value="5.2">
+        <input type="range" id="in-x2" min="0.5" max="40" step="0.1" value="5.2">
       </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name">Xм — реактивность намагничивания, Ом</span><output class="val" id="out-xm">140</output></div>
-        <input type="range" id="in-xm" min="20" max="400" step="5" value="140">
+        <input type="range" id="in-xm" min="20" max="1000" step="5" value="140">
       </label>
       <label class="ctl">
         <div class="ctl-top"><span class="ctl-name">Rм — потери в стали, Ом</span><output class="val" id="out-rm">2400</output></div>
-        <input type="range" id="in-rm" min="300" max="8000" step="50" value="2400">
+        <input type="range" id="in-rm" min="300" max="20000" step="50" value="2400">
       </label>
     </div>
 
@@ -478,7 +498,19 @@
     Pnom: 2.2, nnom: 1450,
     loadType: 'const', Mc: 12
   };
+  const MOTOR_PRESETS = [
+    { id: 'base22', name: 'Типовой 2,2 кВт · 4 полюса · 1450 об/мин', p: 2, Pnom: 2.2, nnom: 1450, r1: 2.00, r2: 1.80, x1: 4.2, x2: 5.2, xm: 140, rm: 2400 },
+    { id: 'air71v4', name: 'АИР71В4 · 0,75 кВт · 1350 об/мин', p: 2, Pnom: 0.75, nnom: 1350, r1: 7.15, r2: 14.15, x1: 15.0, x2: 18.6, xm: 500, rm: 8600 },
+    { id: 'air80v4', name: 'АИР80В4 · 1,5 кВт · 1400 об/мин', p: 2, Pnom: 1.5, nnom: 1400, r1: 3.70, r2: 4.90, x1: 7.8, x2: 9.7, xm: 260, rm: 4450 },
+    { id: 'air100l4', name: 'АИР100L4 · 4,0 кВт · 1430 об/мин', p: 2, Pnom: 4.0, nnom: 1430, r1: 1.40, r2: 1.30, x1: 3.0, x2: 3.7, xm: 100, rm: 1700 },
+    { id: 'air112m4', name: 'АИР112М4 · 5,5 кВт · 1450 об/мин', p: 2, Pnom: 5.5, nnom: 1450, r1: 1.05, r2: 0.70, x1: 2.2, x2: 2.7, xm: 75, rm: 1250 },
+    { id: 'air112mv6', name: 'АИР112МВ6 · 4,0 кВт · 950 об/мин', p: 3, Pnom: 4.0, nnom: 950, r1: 1.40, r2: 1.40, x1: 3.0, x2: 3.7, xm: 100, rm: 1700 },
+    { id: 'air132m4', name: 'АИР132М4 · 7,5 кВт · 1460 об/мин', p: 2, Pnom: 7.5, nnom: 1460, r1: 0.75, r2: 0.40, x1: 1.6, x2: 2.0, xm: 55, rm: 950 },
+    { id: 'air100s2', name: 'АИР100S2 · 4,0 кВт · 2880 об/мин', p: 1, Pnom: 4.0, nnom: 2880, r1: 1.45, r2: 1.15, x1: 3.0, x2: 3.7, xm: 100, rm: 1700 }
+  ];
   let state = Object.assign({}, DEFAULTS);
+  let nominalState = Object.assign({}, DEFAULTS);
+  let currentPresetId = 'base22';
   let reference = null; // { meta: string, byChart: {id: [{name, points}]} }
 
   const fmt = (v, d) => {
@@ -1592,6 +1624,8 @@
     state.nnom = parseFloat(inputs.nnom.value);
     state.loadType = inputs.loadType.value;
     state.Mc = parseFloat(inputs.Mc.value);
+    const psel = $('in-preset');
+    if (psel) psel.value = 'custom';
     renderReadouts();
     schedule();
   }
@@ -1606,13 +1640,48 @@
     inputs[key].addEventListener('change', handler);
   });
 
+  function initPresets() {
+    const sel = $('in-preset');
+    if (!sel) return;
+    sel.innerHTML = MOTOR_PRESETS.map(p => '<option value="' + p.id + '">' + p.name + '</option>').join('') + '<option value="custom">Свои параметры</option>';
+    sel.value = currentPresetId;
+    sel.addEventListener('change', () => {
+      if (sel.value === 'custom') return;
+      applyPreset(sel.value);
+    });
+  }
+
+  function applyPreset(id) {
+    const pr = MOTOR_PRESETS.find(p => p.id === id);
+    if (!pr) return;
+    currentPresetId = id;
+    const MnomPreset = 9550 * pr.Pnom / pr.nnom;
+    const McPreset = Math.round(MnomPreset * 2) / 2;
+    state = Object.assign({}, DEFAULTS, {
+      p: pr.p, Pnom: pr.Pnom, nnom: pr.nnom,
+      r1: pr.r1, r2: pr.r2, x1: pr.x1, x2: pr.x2, xm: pr.xm, rm: pr.rm,
+      f: 50, mode: 'uf', Upct: 100, loadType: 'const', Mc: McPreset
+    });
+    nominalState = Object.assign({}, state);
+    reference = makeSnapshot(nominalState);
+    reference.nominal = true;
+    syncInputsToState();
+    renderReadouts();
+    updateRefInfo();
+    const sel = $('in-preset');
+    if (sel) sel.value = id;
+    schedule();
+  }
+
   $('btn-reset').addEventListener('click', () => {
-    state = Object.assign({}, DEFAULTS);
-    reference = makeSnapshot(DEFAULTS);
+    state = Object.assign({}, nominalState);
+    reference = makeSnapshot(nominalState);
     reference.nominal = true;
     updateRefInfo();
     syncInputsToState();
     renderReadouts();
+    const psel = $('in-preset');
+    if (psel) psel.value = currentPresetId;
     schedule();
   });
 
@@ -1624,7 +1693,7 @@
   });
 
   $('btn-nominal').addEventListener('click', () => {
-    reference = makeSnapshot(DEFAULTS);
+    reference = makeSnapshot(nominalState);
     reference.nominal = true;
     updateRefInfo();
     charts.forEach(ch => drawChart(ch));
@@ -1643,7 +1712,7 @@
       el.textContent = 'Пунктир скрыт. Нажмите «Вернуть номинал» или «Запомнить как эталон» — выбранные кривые снова появятся серым пунктиром.';
     } else if (reference.nominal) {
       el.className = 'ref-info active';
-      el.innerHTML = '<b>Пунктир — номинал</b> (50 Гц, 380 В, исходные параметры):<br>' + reference.meta + '.<br>Изменяйте параметры — номинал останется для сравнения.';
+      el.innerHTML = '<b>Пунктир — номинал</b> (50 Гц, 380 В, параметры выбранного пресета):<br>' + reference.meta + '.<br>Изменяйте параметры — номинал останется для сравнения.';
     } else {
       el.className = 'ref-info active';
       el.innerHTML = '<b>Пунктир — ваш эталон</b>:<br>' + reference.meta + '.<br>Нажмите «Запомнить как эталон» ещё раз, чтобы заменить его текущими кривыми, или «Вернуть номинал».';
@@ -1838,6 +1907,238 @@
     }
   ];
 
+  // ---------- полные описания и формулы для каждого опыта ----------
+  const LAB_FULL = {
+    3: `
+      <h5>Суть опыта</h5>
+      <p>АДКЗ питается от ПЧ при f₁ = 50 Гц и U/f = const; нагрузочная машина задаёт тормозной момент Mс. Снимаются зависимости ω(M), M(s) и ω(I₁) — механическая и электромеханическая характеристики.</p>
+      <h5>Формулы</h5>
+      <pre>ω₀ = 2π·f₁ / p;   n₀ = 60·f₁ / p
+s = (ω₀ − ω) / ω₀ = (n₀ − n) / n₀
+ω = ω₀·(1 − s);   n = n₀·(1 − s)
+Mном = 9550·Pном[кВт] / nном[об/мин]
+M(s) ≈ 2·Mmax / (s/sкр + sкр/s)      — формула Клосса
+sкр = sном·(λ + √(λ² − 1)),  λ = Mmax/Mном
+Mпуск ≈ 2·Mmax / (1/sкр + sкр)</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>На устойчивой ветви (s &lt; sкр) задавай Mс ступенями 0 → 1,1·Mном и для каждой точки бери с панели М1: M, ω, I₁, f₁. Считай s, n, M/Mном, I₁/Iном.</li>
+        <li>Mmax и sкр — по максимуму M на графике M(s) или по последним устойчивым точкам перед срывом.</li>
+        <li>Ветвь s &gt; sкр экспериментально получают только при регулировании скорости нагрузки, динамически (опыт 10) или достраивают по Клоссу через найденные Mmax и sкр.</li>
+      </ul>
+      <h5>Таблица измерений</h5>
+      <pre>№ | f₁, Гц | ω, рад/с | n, об/мин | s | M, Н·м | I₁, А | M/Mном | I₁/Iном</pre>
+    `,
+    4: `
+      <h5>Суть опыта</h5>
+      <p>В установившемся режиме потребляемая мощность P₁ раскладывается на полезную механическую P₂ и потери: в меди статора ΔPэл1, в стали ΔPст, в меди ротора ΔPэл2, механические ΔPмех и добавочные ΔPдоб. Строится энергетическая диаграмма.</p>
+      <h5>Формулы</h5>
+      <pre>P₁ = √3·Uном·I₁·cos φ₁
+ΔPэл1 = 3·I₁²·R₁
+Опыт х.х. (Mс = 0):  P₀ = √3·Uном·I₀·cos φ₀
+ΔPэл1,0 = 3·I₀²·R₁;   Pэм0 ≈ M₀·ω₀
+ΔPмех ≈ M₀·ω₀;   ΔPст = P₀ − ΔPэл1,0 − Pэм0
+Рабочий режим:  s = (ω₀ − ω)/ω₀
+Pэм = P₁ − ΔPэл1 − ΔPст ≈ M·ω₀
+ΔPэл2 = s·Pэм;   Pмех = (1 − s)·Pэм = M·ω
+ΔPдоб ≈ 0,005·P₁
+P₂ = Pмех − ΔPмех − ΔPдоб
+η = P₂ / P₁ = 1 − ΣΔP / P₁
+Баланс: P₁ = P₂ + ΔPэл1 + ΔPст + ΔPэл2 + ΔPмех + ΔPдоб</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>Опыт х.х. (Mс = 0) даёт ΔPмех и ΔPст; рабочий режим (Mс ≈ Mном) — P₁, s, ΔPэл1, ΔPэл2, P₂, η.</li>
+        <li>Потери в стали пересчитываются на фактическое напряжение: ΔPст ≈ ΔPст,ном·(U₁/Uном)².</li>
+        <li>Энергетическая диаграмма — поток мощности сверху вниз: P₁ → вычитаются ΔPэл1, ΔPст → Pэм → вычитается ΔPэл2 = s·Pэм → Pмех → вычитаются ΔPмех, ΔPдоб → P₂. Ширина полос пропорциональна мощностям.</li>
+      </ul>
+      <h5>Таблица измерений</h5>
+      <pre>Режим | I₁, А | cos φ | M, Н·м | ω, рад/с | P₁, Вт | s | P₂, Вт | η, %</pre>
+    `,
+    5: `
+      <h5>Суть опыта</h5>
+      <p>Разомкнутая система ПЧ–АД: ПЧ формирует f₁ и U₁ по закону U/f = const. Снимается семейство механических характеристик ω(M) при нескольких f₁ (10…50 Гц) и оценивается их вид.</p>
+      <h5>Формулы</h5>
+      <pre>U₁(f₁) = Uном·(f₁ / fном)   при f₁ ≤ fном (выше — U₁ = Uном)
+ω₀ = 2π·f₁ / p;   s = (ω₀ − ω)/ω₀
+Mmax ≈ 3·Uф² / (2·ω₀·(r₁ + √(r₁² + (x₁+x₂′)²)))
+sкр ≈ r₂′ / √(r₁² + (x₁+x₂′)²)  — при x ∝ f₁:  sкр(f₁) ~ 1/f₁
+M(s) ≈ 2·Mmax / (s/sкр + sкр/s)
+Пересчёт при другом U:  Mном(s) = M′(s)·(Uном/U′)²</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>Для каждого f₁ найди ω₀ = 2π·f₁/p, Mmax (максимум кривой ω(M) или M(s)), sкр, Mпуск при ω = 0.</li>
+        <li>При U/f = const поток примерно постоянен, поэтому Mmax меняется слабо; при малых f₁ заметнее влияние r₁, а sкр растёт.</li>
+        <li>Пересчёт момента при снижении напряжения — квадратичный: M ∝ U₁².</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>f₁, Гц | U₁, В | n₀, об/мин | Mmax, Н·м | sкр | Mпуск, Н·м | Примечание</pre>
+    `,
+    6: `
+      <h5>Суть опыта</h5>
+      <p>Для разомкнутой системы ПЧ–АД (U/f = const) при постоянном моменте нагрузки Mс строится регулировочная характеристика ω(f₁) и оценивается отличие от идеальной прямой ω₀(f₁).</p>
+      <h5>Формулы</h5>
+      <pre>ω₀(f₁) = 2π·f₁ / p        — идеальная (без нагрузки) прямая
+ω = ω₀·(1 − s);   n = n₀·(1 − s)
+s = (ω₀ − ω)/ω₀ = (n₀ − n)/n₀
+Для рабочего участка:  s ≈ sном·(M/Mном);  Δω = ω₀ − ω = ω₀·s
+Диапазон регулирования:  D = ωmax / ωmin
+P₁ = √3·U₁·I₁·cos φ₁;   P₂ = M·ω;   η = P₂/P₁
+Mmax(f₁), sкр(f₁) — по формуле Клосса при соответствующих U₁(f₁), x(f₁)</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>Задай Mс (например 12 Н·м) и меняй f₁ от 5 до 60 Гц; для каждой точки определи установившееся ω, s, I₁, cos φ, η, P₁, P₂.</li>
+        <li>Построй ω(f₁) и сравни с прямой ω₀ = 2π·f₁/p: наклон определяется жёсткостью, при малых f₁ растёт s и кривая отклоняется вниз.</li>
+        <li>cos φ и КПД при снижении f₁ обычно падают из-за роста доли тока намагничивания и потерь в меди статора.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>f₁, Гц | U₁, В | ω₀, рад/с | ω, рад/с | s | I₁, А | cos φ | P₁, Вт | P₂, Вт | η, %</pre>
+    `,
+    7: `
+      <h5>Суть опыта</h5>
+      <p>Компенсация скольжения в разомкнутой скалярной системе: ПЧ оценивает скольжение по току/моменту и добавляет к выходной частоте Δf, чтобы скорость при росте нагрузки почти не падала. В модели принято f_out = f₁ + k·s·fном.</p>
+      <h5>Формулы</h5>
+      <pre>s = (ω₀(f_out) − ω) / ω₀(f_out);   f_out = f₁ + k·s·fном
+ω = ω₀(f₁)·(1 + k·s)·(1 − s)
+Без компенсации (k = 0):  ω = ω₀·(1 − s);  Δω = ω₀·s
+При k = 1:  ω = ω₀·(1 − s²)  ≫  статическая ошибка по скорости уменьшается
+Абсолютная ошибка:  Δω ≈ ω₀·s·(1 − k)
+Относительная статическая ошибка:  δ = Δω / ω₀ ≈ s·(1 − k)
+Mmax(f₁), sкр(f₁), M(s) — как для U/f = const при соответствующей f_out</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>На графике «Влияние компенсации скольжения» сравни три кривые: k = 0 % (без компенсации), k = 50 %, k = 100 % при U/f = const и заданном Mс.</li>
+        <li>Для одинакового Mс определи ω при каждом k и уменьшение статической ошибки Δω. Момент и ток при этом почти не меняются.</li>
+        <li>Рост k приближает скорость к ω₀ = 2π·f₁/p, но чрезмерная компенсация (k &gt; 100 %) может дать положительную обратную связь по скорости.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>k, % | Mс, Н·м | ω без компенсации | ω с компенсацией | Δω | s | I₁, А | Примечание</pre>
+    `,
+    8: `
+      <h5>Суть опыта</h5>
+      <p>Энергетические показатели разомкнутой системы ПЧ–АД при законе U/f = const: как КПД, cos φ, потребляемая мощность и потери зависят от частоты f₁ и нагрузки.</p>
+      <h5>Формулы</h5>
+      <pre>U₁ = Uном·(f₁/fном) ≤ Uном;   n₀ = 60·f₁/p;   ω₀ = 2π·f₁/p
+s = (ω₀ − ω)/ω₀;   ω = ω₀·(1 − s)
+P₁ = √3·U₁·I₁·cos φ₁;   P₂ = M·ω
+Pэм = M·ω₀;   ΔPэл1 = 3·I₁²·R₁;   ΔPэл2 = s·Pэм
+ΔPст ≈ ΔPст,ном·(f₁/fном)^1,3 · (U₁/Uном)²
+η = P₂ / P₁;   ΣΔP = P₁ − P₂</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>Задай Mс и меняй f₁; на графиках «Энергетические показатели при регулировании f₁» и «Мощности от частоты f₁» сними η, cos φ, P₁, Pэм, P₂, ΔP∑.</li>
+        <li>Сравни f₁ = 50, 30, 10 Гц: при снижении f₁ и U/f = const растут относительные потери в меди статора и ток намагничивания, поэтому cos φ и η падают.</li>
+        <li>Дополнительно построй зависимости η и cos φ от коэффициента нагрузки kн = M/Mном при f₁ = 50 Гц.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>f₁, Гц | U₁, В | M, Н·м | I₁, А | cos φ | P₁, Вт | Pэм, Вт | P₂, Вт | ΔP∑, Вт | η, %</pre>
+    `,
+    9: `
+      <h5>Суть опыта</h5>
+      <p>Замкнутая по скорости система ПЧ–АД: при изменении нагрузки привод изменяет f₁ так, чтобы фактическая скорость оставалась равной заданию. Сравниваются энергетические показатели с разомкнутой системой (опыт 8).</p>
+      <h5>Формулы</h5>
+      <pre>ω = ωзад = const;   s = (ω₀ − ωзад)/ω₀
+f₁ = p·ωзад / (2π·(1 − s))      — ПЧ повышает частоту при росте s
+U₁ = Uном·min(f₁/fном, 1)
+Mэм(s) = Mс — рабочая точка находится из условия равновесия момента
+P₁ = √3·U₁·I₁·cos φ₁;   P₂ = M·ωзад
+Pэм = M·ω₀ = M·ωзад/(1 − s);   ΔPэл2 = s·Pэм
+η = P₂/P₁;   cos φ = P₁/(√3·U₁·I₁)
+Статическая ошибка по скорости в замкнутой системе:  δω ≈ 0</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>На графике «Замкнутая система ПЧ–АД: энергетические показатели от момента» рассмотри η(M) и cos φ(M) при ω = 0,95·ω₀.</li>
+        <li>Для заданного Mс найди установившееся скольжение s, частоту f₁ = p·ωзад/(2π(1−s)), затем I₁, P₁, P₂, η, cos φ.</li>
+        <li>Сравни с разомкнутой системой: в замкнутой скорость не падает с ростом M, но ПЧ вынужден повышать f₁ и U₁; при f₁ &gt; fном начинается ослабление поля.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>Mс, Н·м | ωзад, рад/с | s | f₁, Гц | U₁, В | I₁, А | cos φ | P₁, Вт | P₂, Вт | η, %</pre>
+    `,
+    10: `
+      <h5>Суть опыта</h5>
+      <p>Переходные процессы пуска и наброса нагрузки в системе ПЧ–АД при U/f = const. Исследуется влияние момента инерции J, времени разгона t_р и момента нагрузки Mс на ω(t), M(t), I₁(t).</p>
+      <h5>Формулы</h5>
+      <pre>Уравнение движения:  J·dω/dt = Mэм − Mс
+Разгон ПЧ:  f₁(t) = fуст·t / t_р  при 0 ≤ t ≤ t_р;  далее f₁ = fуст
+U₁(t) = Uном·f₁(t)/fном
+s(t) = (ω₀(f₁(t)) − ω(t)) / ω₀(f₁(t));   ω₀ = 2π·f₁(t)/p
+Нагрузка ступенькой:  Mс(t) = 0 при t &lt; t_н;  Mс(t) = Mс при t ≥ t_н
+Динамический момент:  Mдин = J·dω/dt = Mэм − Mс
+Момент инерции по выбегу:  J = Mс / |dω/dt|
+Ориентировочно постоянная времени:  Tм ≈ J·ω₀ / Mmax</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>В блоке опыта задай J, t_р, t_н; на графиках определи максимум тока I₁max и момента Mmax.дин, время разгона, заброс скорости при набросе нагрузки.</li>
+        <li>Чем меньше J — тем быстрее разгон и больше динамический заброс момента; чем меньше t_р — тем больше ток и момент при разгоне.</li>
+        <li>В реальной системе дополнительно учитывают токоограничение ПЧ, векторное управление и потери; в модели — численное интегрирование уравнения движения с шагом Δt ≈ 0,006 с.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>t, с | f₁(t), Гц | ω, рад/с | s | Mэм, Н·м | Mс, Н·м | J·dω/dt | I₁, А</pre>
+    `,
+    11: `
+      <h5>Суть опыта</h5>
+      <p>Работа ПЧ–АД в режиме источника момента: ПЧ задаёт не скорость, а электромагнитный момент Mзад; скорость определяется механической нагрузкой (точкой пересечения моментной характеристики привода с характеристикой нагрузки).</p>
+      <h5>Формулы</h5>
+      <pre>Векторное управление:  Mэм = (3/2)·p·(ψα·iβ − ψβ·iα)
+При постоянном потоке:  Mэм ≈ kм·Iq;   I₁ = √(Id² + Iq²)
+Установившийся режим:  Mэм = Mс(ω)
+Постоянная нагрузка:  Mс = const
+Вентиляторная нагрузка:  Mс(ω) = Mс0·(ω/ω₀)²
+Предел по моменту:  |Mзад| ≤ Mmax;  предел по току:  I₁ ≤ Iдоп
+P₂ = M·ω;   P₁ = √3·U₁·I₁·cos φ₁;   η = P₂/P₁</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>Для постоянной нагрузки Mс = const рабочая точка лежит на пересечении M(ω) с вертикалью M = Mс; при вентиляторной — с параболой Mс = k·ω².</li>
+        <li>При Mс &gt; Mmax равновесия нет — привод опрокидывается; ток ограничивается уставкой Iдоп, и момент не удерживается.</li>
+        <li>Проверь, что при изменении скорости момент Mэм остаётся равным заданию, а P₂ = M·ω меняется пропорционально скорости.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>Mзад, Н·м | Тип нагрузки | Mс, Н·м | ω, рад/с | I₁, А | P₂, Вт | P₁, Вт | η, % | Устойчивость</pre>
+    `,
+    12: `
+      <h5>Суть опыта</h5>
+      <p>Управление ПЧ программой встроенного ПЛК: ПЛК по шагам меняет уставку частоты f₁(t), а электропривод отрабатывает ступени с учётом инерции и нагрузки.</p>
+      <h5>Формулы</h5>
+      <pre>Кусочно-линейная уставка:
+f₁(t) = fнач + (fкон − fнач)·(t − t₀)/(t₁ − t₀)   на интервале [t₀, t₁]
+Дискретное задание ПЛК:  f[k] = fзад при t = k·Tскан
+U₁(t) = Uном·f₁(t)/fном;   ω₀(t) = 2π·f₁(t)/p
+J·dω/dt = Mэм − Mс;   s(t) = (ω₀(t) − ω(t))/ω₀(t)
+Задержка отработки:  Δt ≈ Tскан + Tц контура скорости
+Ошибка регулирования:  e(t) = ωзад(t) − ω(t)</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>В блоке опыта программа ПЛК задаёт ступени 0 → f₁/2 → f₁ → f₁/2 → 0; сними с графиков время выхода на каждую ступень, максимумы тока и момента, установившиеся скорости.</li>
+        <li>Меняй J, t_р и Mс: оцени, как инерция и нагрузка влияют на запаздывание и заброс тока.</li>
+        <li>В реальном ПЛК дополнительно учитывают время цикла (scan), дискретность АЦП/ЦАП, задержки обмена по Modbus/CAN и ограничения ПЧ.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>t, с | fзад, Гц | f₁(t), Гц | ω, рад/с | Mэм, Н·м | I₁, А | Ошибка e(t)</pre>
+    `,
+    13: `
+      <h5>Суть опыта</h5>
+      <p>Алгоритм позиционирования в системе ПЧ–АД: контур положения формирует трапецеидальный (или треугольный) профиль скорости, ПЧ–АД отрабатывает уставку скорости и выводит вал в заданный угол φ.</p>
+      <h5>Формулы</h5>
+      <pre>Трапецеидальный профиль (разгон + движение + торможение):
+tр = ωmax / a;   φр = 0,5·a·tр²
+Если 2·φр &lt; φзад:  tс = (φзад − 2·φр)/ωmax;   T = 2·tр + tс
+Если 2·φр ≥ φзад (треугольный):  ωmax = √(a·φзад);  tр = ωmax/a;  T = 2·tр
+Участки:
+0 ≤ t ≤ tр:              ω = a·t;        φ = 0,5·a·t²
+tр &lt; t ≤ tр + tс:        ω = ωmax;      φ = φр + ωmax·(t − tр)
+tр + tс &lt; t ≤ T:         ω = ωmax − a·(t − tр − tс);  φ = φзад − 0,5·a·(T − t)²
+Контур положения:  ωзад = Kп·(φзад − φ) + Kд·d(φзад − φ)/dt
+Ошибка позиционирования:  eφ = φзад − φ(T)</pre>
+      <h5>Как считать</h5>
+      <ul>
+        <li>Задай φ, ωmax, a в блоке опыта; проверь расчётные tр, tс и полное время T, сравни с графиками φ(t), ω(t).</li>
+        <li>При малом φ профиль становится треугольным (участок постоянной скорости отсутствует); при большом — трапецеидальным.</li>
+        <li>В реальной системе ПЧ–АД скорость ограничена моментом/током, поэтому профиль сглаживают S-образными алгоритмами (ограничение рывка j = d a/dt) и учитывают люфты/запаздывания.</li>
+      </ul>
+      <h5>Таблица</h5>
+      <pre>t, с | φ, рад | ω, рад/с | ωзад, рад/с | eφ, рад | Участок (разгон/движение/торможение)</pre>
+    `
+  };
+
   const LAB_BY_ID = {};
   LABS.forEach(l => { LAB_BY_ID[l.id] = l; });
   const labDemo = { J: 0.05, Tramp: 1.0, Tload: 1.2, target: 20, wmax: 40, acc: 100 };
@@ -1874,15 +2175,18 @@
           actionsHtml +
           (lab.note ? '<p class="lab-note">' + escHtml(lab.note) + '</p>' : '') +
         '</div>' +
-      '</div>';
+      '</div>' +
+      (LAB_FULL[lab.id] ? '<details class="lab-more"><summary>Полное описание опыта и формулы для расчётов</summary><div class="lab-more-body">' + LAB_FULL[lab.id] + '</div></details>' : '');
     detail.querySelectorAll('[data-lab-action]').forEach(btn => {
       btn.addEventListener('click', () => {
         const act = lab.actions[parseInt(btn.dataset.labAction, 10)];
         if (!act) return;
-        const base = act.preset ? DEFAULTS : state;
+        const base = act.preset ? nominalState : state;
         state = Object.assign({}, base, act.patch || {});
         syncInputsToState();
         renderReadouts();
+        const psel = $('in-preset');
+        if (psel) psel.value = act.preset ? currentPresetId : 'custom';
         schedule();
       });
     });
@@ -2171,11 +2475,12 @@
   makeCharts();
   syncInputsToState();
   renderReadouts();
-  reference = makeSnapshot(DEFAULTS);
+  reference = makeSnapshot(nominalState);
   reference.nominal = true;
   updateRefInfo();
   btnTheme.textContent = currentTheme === 'dark' ? '☀ Светлая тема' : '🌙 Тёмная тема';
   initLabs();
+  initPresets();
   selectLab(3);
 })();
 </script>
